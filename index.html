@@ -481,6 +481,7 @@ footer span{color:#b9d59f}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script src="jason.js"></script>
 <script>
 const fileInput=document.getElementById('fileInput');
 const preview=document.getElementById('preview');
@@ -894,7 +895,7 @@ function formatEta(minutes){
 }
 function updateLiveTelemetry(remainingKm,prefix='Remaining',speedKmh=AVG_SPEED_KMH){
   const safeKm=Math.max(0,remainingKm);
-  const etaText=safeKm===0?'0 sec':formatEta((safeKm/speedKmh)*60);
+  const etaText=safeKm===0?'0 sec':formatEta((safeKm/speedKmh)*1);
   routeInfo.textContent=`${prefix}: ${safeKm.toFixed(2)} km | Est. time: ${etaText}`;
 }
 function nearestDisposal(latlng){return disposalSites.reduce((best,site)=>distanceKm(latlng,L.latLng(...site.coords))<distanceKm(latlng,L.latLng(...best.coords))?site:best,disposalSites[0]);}
@@ -904,7 +905,8 @@ async function getRoadRoute(start,end){
   if(!response.ok)throw new Error('Route service unavailable');
   const data=await response.json();
   if(!data.routes?.length)throw new Error('No road route found');
-  return{coords:data.routes[0].geometry.coordinates.map(p=>[p[1],p[0]]),distanceKm:data.routes[0].distance/1000};
+  const coords=data.routes[0].geometry.coordinates.map(p=>[p[1],p[0]]);
+  return{coords:smoothRoutePoints(coords),distanceKm:data.routes[0].distance/1000};
 }
 function stopTruckSimulation(){if(animFrameId){cancelAnimationFrame(animFrameId);animFrameId=null;}}
 async function geocodeLocationText(query){
