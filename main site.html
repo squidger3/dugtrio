@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVision AI | Smart Waste Analysis and garbage disposal</title>
+<style>
+:root{
+  --green:#6a953f;
+  --green-dark:color-mix(in srgb,var(--green) 72%,#17351d);
+  --green-deep:color-mix(in srgb,var(--green) 48%,#102817);
+  --green-mid:color-mix(in srgb,var(--green) 82%,#fff);
+  --green-soft:color-mix(in srgb,var(--green) 13%,#fff);
+  --green-pale:color-mix(in srgb,var(--green) 6%,#fff);
+  --green-border:color-mix(in srgb,var(--green) 25%,#fff);
+  --ink:#1f2c20;--muted:#718071;--white:#fff;
+  --shadow:0 12px 35px rgba(37,68,34,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f9f5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:76px;background:#fff;border-bottom:1px solid #edf1e9;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--green-dark);text-decoration:none}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}
+nav{display:flex;gap:27px}nav a{color:#667363;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--green)}
+.menu-btn{display:none;border:0;background:var(--green-soft);padding:9px 12px;border-radius:9px}
+main{max-width:1180px;margin:auto;padding:34px 24px 70px}
+.hero{background:linear-gradient(115deg,var(--green-deep),var(--green) 65%,var(--green-mid));border-radius:25px;padding:48px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"♻";position:absolute;right:6%;top:-55px;font-size:260px;opacity:.10;transform:rotate(-18deg)}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#e3f0d8}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:15px 0;max-width:570px}
+.hero p{color:#edf5e8;max-width:550px;line-height:1.7;margin:0 0 25px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:12px 18px;font-weight:750}
+.primary-btn{background:white;color:var(--green-dark)}
+.secondary-btn{background:var(--green);color:white}
+.hero .primary-btn{position:relative;z-index:1}
+.section{margin-top:38px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.section-head h2{margin:0;font-size:23px;letter-spacing:-.5px}
+.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat,.panel,.category{background:white;border:1px solid #edf1e9;border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:20px}
+.stat-icon{width:38px;height:38px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;font-size:19px}
+.stat strong{display:block;font-size:27px;margin:12px 0 3px}
+.stat span{font-size:13px;color:var(--muted)}
+.scanner-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{padding:24px}
+.panel h3{margin:0 0 7px;font-size:18px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 19px;line-height:1.5}
+.upload-zone{border:2px dashed var(--green-border);background:var(--green-pale);border-radius:15px;min-height:225px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden}
+.upload-zone img{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px}
+.upload-zone .upload-content{display:flex;flex-direction:column;align-items:center;gap:9px}
+.upload-symbol{font-size:38px}
+.upload-content b{font-size:15px}
+.upload-content small{color:var(--muted)}
+.file-input{display:none}
+.upload-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.upload-actions label{display:inline-flex;align-items:center;justify-content:center;background:var(--green-soft);color:var(--green-dark);border-radius:10px;padding:11px 15px;font-size:13px;font-weight:750;cursor:pointer}
+.upload-actions button{flex:1;min-width:145px}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+.result-box{min-height:290px;background:var(--green-pale);border:1px solid var(--green-border);border-radius:14px;padding:20px}
+.empty-result{height:245px;display:grid;place-content:center;text-align:center;color:var(--muted);gap:9px}
+.empty-result span{font-size:38px}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.result-type{font-size:23px;font-weight:800;color:var(--green-dark)}
+.pill{font-size:11px;font-weight:800;background:#e4f0dc;color:var(--green-dark);padding:6px 9px;border-radius:30px}
+.meter{height:9px;background:#e3eadf;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.meter div{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .5s}
+.result-box p{font-size:13px;line-height:1.6;color:#536351}
+.result-box h4{margin:15px 0 5px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.category{padding:19px;transition:.2s}
+.category:hover{transform:translateY(-3px);border-color:var(--green-border)}
+.category .emoji{font-size:27px}
+.category h3{font-size:16px;margin:11px 0 6px}
+.category p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tip{background:var(--green-soft);border:1px solid var(--green-border);padding:19px;border-radius:15px}
+.tip b{display:block;margin:8px 0 5px}
+.tip p{font-size:12px;color:#60705b;line-height:1.55;margin:0}
+footer{background:#1e3522;color:#e8f1e3;padding:28px 5%;text-align:center;font-size:13px}
+footer span{color:#b9d59f}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.scanner-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{height:66px;padding:0 18px}nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 22px;box-shadow:var(--shadow);flex-direction:column;gap:18px}nav.open{display:flex}.menu-btn{display:block}main{padding:22px 15px 50px}.hero{padding:32px 23px}.hero:after{right:-45px;top:20px;font-size:180px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:23px}.panel{padding:17px}.categories,.tips{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:380px){.categories,.tips{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><span class="brand-mark">♻</span> EcoVision AI</a>
+  <nav id="nav"><a href="#dashboard">Dashboard</a><a href="#scanner">AI Scanner</a><a href="#categories">Waste Guide</a><a href="#tips">Eco Tips</a></nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">SMART WASTE MANAGEMENT</div>
+    <h1>Make Every Waste Count.</h1>
+    <p>Identify waste, understand how to sort it, and discover smarter disposal methods for a cleaner community.</p>
+    <button class="primary-btn" onclick="document.querySelector('#scanner').scrollIntoView({behavior:'smooth'})">Start Waste Analysis →</button>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="section-head"><div><h2>Environmental Dashboard</h2><p>A quick look at your waste analysis activity.</p></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">📷</div><strong id="scanCount">0</strong><span>Images analyzed this session</span></div>
+      <div class="stat"><div class="stat-icon">♻️</div><strong>6</strong><span>Waste categories supported</span></div>
+      <div class="stat"><div class="stat-icon">🌱</div><strong id="recycleCount">0</strong><span>Recyclable items identified</span></div>
+      <div class="stat"><div class="stat-icon">🌍</div><strong>1</strong><span>Goal: cleaner communities</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="scanner">
+    <div class="section-head"><div><h2>AI Waste Scanner</h2><p>Upload a clear photo of one waste item to analyze it.</p></div></div>
+    <div class="scanner-grid">
+      <div class="panel">
+        <h3>Upload waste image</h3>
+        <p class="sub">Choose a JPG, PNG or WEBP image from your device.</p>
+        <div class="upload-zone" id="dropZone">
+          <div class="upload-content" id="uploadContent"><span class="upload-symbol">📸</span><b>Drag an image here</b><small>or choose a file from your device</small></div>
+          <img id="preview" alt="Selected waste image preview" hidden>
+        </div>
+        <input class="file-input" id="fileInput" type="file" accept="image/*">
+        <div class="upload-actions">
+          <label for="fileInput">Choose image</label>
+          <button class="secondary-btn" id="analyzeBtn">Analyze waste</button>
+        </div>
+        <div class="status" id="status">AI model is not connected yet. Add your trained model to enable image recognition.</div>
+      </div>
+      <div class="panel">
+        <h3>Analysis result</h3>
+        <p class="sub">Your predicted category and disposal guidance will appear here.</p>
+        <div class="result-box" id="result">
+          <div class="empty-result"><span>🌿</span><b>Ready to analyze</b><small>Upload an image to get started.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-head"><div><h2>Waste Categories</h2><p>Learn how to separate common types of waste.</p></div></div>
+    <div class="categories">
+      <article class="category"><div class="emoji">🍃</div><h3>Organic</h3><p>Food scraps, leaves and biodegradable waste. Compost where possible.</p></article>
+      <article class="category"><div class="emoji">🥤</div><h3>Plastic</h3><p>Bottles and packaging. Empty, clean and sort for local recycling.</p></article>
+      <article class="category"><div class="emoji">📄</div><h3>Paper</h3><p>Newspapers and cardboard. Keep dry and clean for recycling.</p></article>
+      <article class="category"><div class="emoji">🥫</div><h3>Metal</h3><p>Cans and metal objects. Separate them for metal recovery.</p></article>
+      <article class="category"><div class="emoji">🍾</div><h3>Glass</h3><p>Glass containers. Keep separate and handle broken glass carefully.</p></article>
+      <article class="category"><div class="emoji">🔋</div><h3>E-waste</h3><p>Batteries and electronic devices. Use authorized collection points.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="tips">
+    <div class="section-head"><div><h2>Small Actions, Greener Future</h2><p>Simple habits that make waste management better.</p></div></div>
+    <div class="tips">
+      <div class="tip"><div>🌱</div><b>Compost organic waste</b><p>Turn suitable food scraps and garden waste into compost.</p></div>
+      <div class="tip"><div>🧴</div><b>Sort before recycling</b><p>Keep recyclable materials clean and separated by type.</p></div>
+      <div class="tip"><div>🔋</div><b>Dispose e-waste safely</b><p>Do not mix batteries and electronics with ordinary household waste.</p></div>
+    </div>
+  </section>
+</main>
+<footer>♻ <b>EcoVision AI</b> · Technology for a <span>cleaner, greener tomorrow.</span></footer>
+
+<script>
+const fileInput=document.getElementById('fileInput');
+const preview=document.getElementById('preview');
+const uploadContent=document.getElementById('uploadContent');
+const statusText=document.getElementById('status');
+const result=document.getElementById('result');
+let selectedFile=null;
+let scanCount=0,recycleCount=0;
+
+function showFile(file){
+  if(!file || !file.type.startsWith('image/')){statusText.textContent='Please select a valid image file.';return;}
+  selectedFile=file;
+  const reader=new FileReader();
+  reader.onload=e=>{preview.src=e.target.result;preview.hidden=false;uploadContent.hidden=true;};
+  reader.readAsDataURL(file);
+  statusText.textContent='Image ready. Connect a trained model to run real AI recognition.';
+  result.innerHTML='<div class="empty-result"><span>🖼️</span><b>Image uploaded</b><small>Ready when your AI model is connected.</small></div>';
+}
+fileInput.addEventListener('change',e=>showFile(e.target.files[0]));
+const dropZone=document.getElementById('dropZone');
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.style.borderColor='var(--green)';});
+dropZone.addEventListener('dragleave',()=>dropZone.style.borderColor='var(--green-border)');
+dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.style.borderColor='var(--green-border)';showFile(e.dataTransfer.files[0]);});
+
+document.getElementById('analyzeBtn').addEventListener('click',()=>{
+  if(!selectedFile){statusText.textContent='Choose an image before analyzing.';return;}
+  statusText.textContent='No AI model is connected. This page can preview images, but cannot identify waste yet.';
+  result.innerHTML='<div class="empty-result"><span>🤖</span><b>AI model not connected</b><small>Connect a trained image-classification model to display a real category, confidence score and disposal advice.</small></div>';
+});
+
+// Optional Teachable Machine integration:
+// 1. Train an image model with the six category labels.
+// 2. Paste your published model URL below.
+// 3. Load TensorFlow.js and Teachable Machine image library, then call model.predict(preview).
+// Keep class labels consistent with the category names above.
+
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
