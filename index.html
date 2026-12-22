@@ -20,12 +20,24 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#f7f9f5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 header{height:76px;background:#fff;border-bottom:1px solid #edf1e9;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--green-dark);text-decoration:none}
 .brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}
-nav{display:flex;gap:27px}nav a{color:#667363;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--green)}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{color:#667363;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:var(--green)}
+.nav-points-btn[hidden]{display:none}
+.nav-points-btn{border:1.5px solid #d97706;background:#fef3c7;color:#92400e;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:800;white-space:nowrap}
+.nav-points-btn:hover,.nav-points-btn.active{background:#d97706;color:#fff}
+.nav-account-btn{border:1.5px solid var(--green);background:var(--green-soft);color:var(--green-dark);padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
+.nav-account-btn:hover{background:var(--green);color:#fff}
+.nav-account-btn.active{background:#18241b;border-color:#18241b;color:#fff}
+.nav-admin-btn{border:1.5px solid #1f4e78;background:#e8f2fb;color:#153858;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
+.nav-admin-btn:hover{background:#1f4e78;color:#fff}
+.nav-admin-btn.active{background:#10253a;border-color:#10253a;color:#fff}
 .menu-btn{display:none;border:0;background:var(--green-soft);padding:9px 12px;border-radius:9px}
 main{max-width:1180px;margin:auto;padding:34px 24px 70px}
 .hero{background:linear-gradient(115deg,var(--green-deep),var(--green) 65%,var(--green-mid));border-radius:25px;padding:48px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
@@ -38,11 +50,11 @@ main{max-width:1180px;margin:auto;padding:34px 24px 70px}
 .secondary-btn{background:var(--green);color:white}
 .hero .primary-btn{position:relative;z-index:1}
 .section{margin-top:38px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px;flex-wrap:wrap}
 .section-head h2{margin:0;font-size:23px;letter-spacing:-.5px}
 .section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.stat,.panel,.category{background:white;border:1px solid #edf1e9;border-radius:17px;box-shadow:var(--shadow)}
+.stat,.panel,.category,.reward-card{background:white;border:1px solid #edf1e9;border-radius:17px;box-shadow:var(--shadow)}
 .stat{padding:20px}
 .stat-icon{width:38px;height:38px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;font-size:19px}
 .stat strong{display:block;font-size:27px;margin:12px 0 3px}
@@ -72,6 +84,39 @@ main{max-width:1180px;margin:auto;padding:34px 24px 70px}
 .meter div{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .5s}
 .result-box p{font-size:13px;line-height:1.6;color:#536351}
 .result-box h4{margin:15px 0 5px}
+
+/* Pickup Details */
+.pickup-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12px;font-weight:700;color:var(--ink)}
+.field input,.field textarea{border:1px solid #d5dfd1;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--ink)}
+.field textarea{min-height:78px;resize:vertical}
+.pickup-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pickup-feedback{font-size:13px;color:var(--green-dark);font-weight:600;margin-top:10px;min-height:18px}
+
+/* Rewards Store Interface (Public Only) */
+#rewardsStoreSection[hidden]{display:none}
+.store-banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#14532d,#166534);color:#fff;border-radius:20px;padding:26px 30px;box-shadow:var(--shadow)}
+.store-banner h2{margin:0 0 4px;font-size:26px}
+.store-banner p{margin:0;color:#dcfce7;font-size:14px}
+.points-pill-lg{background:#fef3c7;color:#92400e;border-radius:14px;padding:12px 18px;font-weight:800;font-size:18px}
+.rewards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.reward-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative}
+.reward-card.mythic{background:linear-gradient(145deg,#0f172a,#1e293b);color:#f8fafc;border:2px solid #f59e0b}
+.reward-card.mythic p{color:#cbd5e1}
+.mythic-tag{display:inline-block;background:#f59e0b;color:#0f172a;font-size:10px;font-weight:900;letter-spacing:.8px;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+.reward-emoji{font-size:34px}
+.reward-card h3{margin:6px 0 4px;font-size:17px}
+.reward-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.reward-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.reward-cost{font-weight:800;color:#b45309;font-size:15px}
+.reward-card.mythic .reward-cost{color:#fbbf24}
+.buy-btn{border:0;border-radius:10px;padding:9px 14px;background:var(--green);color:#fff;font-weight:750;font-size:13px}
+.reward-card.mythic .buy-btn{background:#f59e0b;color:#0f172a;font-weight:850}
+.history-box{margin-top:20px;background:#fff;border:1px solid #edf1e9;border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.history-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#475569;line-height:1.7}
+
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .category{padding:19px;transition:.2s}
 .category:hover{transform:translateY(-3px);border-color:var(--green-border)}
@@ -82,51 +127,117 @@ main{max-width:1180px;margin:auto;padding:34px 24px 70px}
 .tip{background:var(--green-soft);border:1px solid var(--green-border);padding:19px;border-radius:15px}
 .tip b{display:block;margin:8px 0 5px}
 .tip p{font-size:12px;color:#60705b;line-height:1.55;margin:0}
+
+/* Tracker & Driver Account */
 #wasteMapSection[hidden]{display:none}
-.map-panel{background:#fff;border:1px solid #edf1e9;border-radius:17px;padding:20px;box-shadow:var(--shadow)}
-.map-controls{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
-.map-controls select,.map-controls button{border:1px solid var(--green-border);border-radius:9px;padding:10px 13px;background:white;color:var(--green-dark);font-weight:700;font-size:13px}
-.map-controls button{background:var(--green);color:#fff;border-color:var(--green)}
-.map-controls button:hover{background:var(--green-dark)}
-.map-controls button.active{background:#245a2b}
-.map-status{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0}
-#routeInfo{font-weight:700;color:var(--green-dark);margin-bottom:12px}
-#wasteMap{height:440px;min-height:320px;border-radius:12px;z-index:0}
-.map-emoji-icon{font-size:25px;text-align:center;line-height:30px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.map-panel{background:#fff;border:1px solid #edf1e9;border-radius:17px;padding:20px;box-shadow:var(--shadow);transition:background-color .25s ease,border-color .25s ease}
+.map-panel.driver-theme{background:#18241b;border-color:#2b3f30;color:#eef4ef}
+.driver-panel{display:none;flex-direction:column;gap:10px;margin-bottom:14px}
+.driver-panel.open{display:flex}
+.driver-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#223326;border-left:4px solid #66bb6a;padding:12px 16px;border-radius:10px;color:#eef4ef}
+.driver-meta{font-size:12px;color:#cfe0d2;margin-top:6px;line-height:1.5}
+.trips-box{text-align:right}
+.trips-box strong{display:block;font-size:24px;color:#81c784;line-height:1.1}
+.trips-box span{font-size:12px;color:#c4d6c7}
+.duty-badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:800;margin-left:8px;background:#2e7d32;color:#fff}
+.duty-badge.offline{background:#c62828}
+.map-controls{display:flex;flex-wrap:wrap;gap:9px}
+.map-controls button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;font-size:13px;color:#fff}
+.btn-driver-duty{background:#2e7d32}
+.btn-driver-duty.on{background:#c62828}
+.btn-driver-action{background:#0277bd}
+.btn-driver-confirm{background:#ef6c00}
+.public-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--green-pale);border:1px solid var(--green-border);border-radius:11px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.map-panel.driver-theme .public-banner{background:#223326;border-color:#2d4232;color:#d6e6d8}
+#routeInfo{font-weight:700;color:var(--green-dark)}
+.map-panel.driver-theme #routeInfo{color:#81c784}
+#wasteMap{height:460px;min-height:340px;border-radius:14px;z-index:0;border:1px solid #d5e0d2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.leaflet-tile-pane{filter:saturate(1.06) contrast(1.03)}
+.truck-marker-wrap{position:relative;width:54px;height:54px;display:grid;place-items:center}
+.truck-shadow{position:absolute;width:36px;height:14px;bottom:4px;border-radius:999px;background:rgba(15,23,42,.32);filter:blur(3px)}
+.truck-rotator{position:relative;width:48px;height:48px;display:grid;place-items:center;transition:transform .16s linear}
+.truck-heading-dot{position:absolute;top:1px;width:8px;height:8px;border-radius:999px;background:#22c55e;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.hub-pin{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#0f172a;color:#f8fafc;border:2px solid #38bdf8;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 14px rgba(15,23,42,.3)}
+.pickup-pin{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:#14532d;color:#dcfce7;border:2px solid #86efac;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 14px rgba(20,83,45,.35)}
+
+/* Admin Disposal Recovery Console + AI Conveyor Box Sorter */
+#adminRecoveryPage[hidden]{display:none}
+.admin-shell{background:#0f1d2b;color:#e7f1fa;border:1px solid #24405a;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.admin-top h2{margin:0;font-size:24px;color:#8fd3ff}
+.admin-top p{margin:4px 0 0;color:#b8d0e6;font-size:13px}
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.summary-card{background:#172b3f;border:1px solid #2b4d6e;border-radius:13px;padding:14px 16px}
+.summary-card strong{display:block;font-size:20px;color:#7ee787}
+.summary-card span{font-size:12px;color:#b8d0e6}
+.game-box{background:#132435;border:1px solid #2a4b6b;border-radius:16px;padding:16px;margin-top:14px}
+.game-hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.ai-badge{display:inline-block;background:#1d4ed8;color:#dbeafe;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:6px}
+.game-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.game-controls button{border:0;border-radius:9px;padding:8px 12px;font-weight:700;font-size:12px;color:#fff;background:#2563eb}
+.game-controls button.alt{background:#0f766e}
+#adminGameCanvas{width:100%;max-width:100%;height:auto;border-radius:12px;background:#0b1622;border:1px solid #2e5377;display:block}
+.ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.idea-card{background:#16293c;border:1px solid #2a4b6b;border-radius:15px;padding:18px}
+.idea-card h3{margin:0 0 8px;font-size:16px;color:#93d5ff}
+.idea-card ul{margin:0;padding-left:18px;color:#d6e6f5;font-size:13px;line-height:1.65}
+.idea-focus{margin-top:14px;background:#1d364f;border-left:4px solid #7ee787;padding:12px 15px;border-radius:10px;font-size:13px;color:#e6f4ea}
+
+/* Login Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,40,23,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:2000}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-card h3{margin:0 0 6px;font-size:19px;color:var(--green-dark)}
+.modal-card p{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.5}
+.remember-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin-bottom:10px;cursor:pointer}
+.remember-row input{width:16px;height:16px;margin:0}
+.modal-error{color:#c62828;font-size:12px;font-weight:700;min-height:18px;margin-bottom:8px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn-cancel{border:1px solid #d5dfd1;background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}
+
 footer{background:#1e3522;color:#e8f1e3;padding:28px 5%;text-align:center;font-size:13px}
 footer span{color:#b9d59f}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.scanner-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){header{height:66px;padding:0 18px}nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 22px;box-shadow:var(--shadow);flex-direction:column;gap:18px}nav.open{display:flex}.menu-btn{display:block}main{padding:22px 15px 50px}.hero{padding:32px 23px}.hero:after{right:-45px;top:20px;font-size:180px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:23px}.panel{padding:17px}.categories,.tips{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:880px){.summary-row,.ideas-grid,.rewards-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.scanner-grid,.pickup-form-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{height:66px;padding:0 18px}nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 22px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start;gap:14px}nav.open{display:flex}.menu-btn{display:block}main{padding:22px 15px 50px}.hero{padding:32px 23px}.hero:after{right:-45px;top:20px;font-size:180px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:23px}.panel{padding:17px}.categories,.tips{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:380px){.categories,.tips{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="#"><span class="brand-mark">♻</span> EcoVision AI</a>
-  <nav id="nav"><a href="#dashboard">Dashboard</a><a href="#scanner">AI Scanner</a><a href="#categories">Waste Guide</a><a href="#tips">Eco Tips</a></nav>
+  <nav id="nav">
+    <a href="#dashboard">Dashboard</a>
+    <button type="button" id="btnOpenStore" class="nav-points-btn">🪙 <span id="navPointsCount">0</span> pts · Store</button>
+    <button type="button" id="btnSwitchAccount" class="nav-account-btn">🔐 Driver Account</button>
+    <button type="button" id="btnSwitchAdmin" class="nav-admin-btn">🛡️ Admin Account</button>
+    <a href="#scanner">AI Scanner</a>
+    <a href="#categories">Waste Guide</a>
+    <a href="#tips">Eco Tips</a>
+  </nav>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </header>
 
-<main>
+<main id="publicMain">
   <section class="hero">
     <div class="eyebrow">SMART WASTE MANAGEMENT</div>
     <h1>Make Every Waste Count.</h1>
-    <p>Identify waste, understand how to sort it, and discover smarter disposal methods for a cleaner community.</p>
+    <p>Identify waste, earn public reward points for every garbage photo you analyze, and redeem eco-items in the store.</p>
     <button class="primary-btn" onclick="document.querySelector('#scanner').scrollIntoView({behavior:'smooth'})">Start Waste Analysis →</button>
   </section>
 
   <section class="section" id="dashboard">
-    <div class="section-head"><div><h2>Environmental Dashboard</h2><p>A quick look at your waste analysis activity.</p></div></div>
+    <div class="section-head"><div><h2>Environmental Dashboard</h2><p>Your analysis count, public reward points, and recyclables.</p></div></div>
     <div class="stats">
       <div class="stat"><div class="stat-icon">📷</div><strong id="scanCount">0</strong><span>Images analyzed this session</span></div>
-      <div class="stat"><div class="stat-icon">♻️</div><strong>6</strong><span>Waste categories supported</span></div>
+      <div class="stat" id="publicPointsStat"><div class="stat-icon">🪙</div><strong id="userPointsCount">0</strong><span>Public reward points</span></div>
       <div class="stat"><div class="stat-icon">🌱</div><strong id="recycleCount">0</strong><span>Recyclable items identified</span></div>
-      <div class="stat"><div class="stat-icon">🌍</div><strong>1</strong><span>Goal: cleaner communities</span></div>
+      <div class="stat"><div class="stat-icon">🌍</div><strong>6</strong><span>Waste categories supported</span></div>
     </div>
   </section>
 
   <section class="section" id="scanner">
-    <div class="section-head"><div><h2>AI Waste Scanner</h2><p>Upload a clear photo of one waste item to analyze it.</p></div></div>
+    <div class="section-head"><div><h2>AI Waste Scanner</h2><p>Upload a clear photo of one waste item to analyze it and earn <strong>+10 public points</strong>.</p></div></div>
     <div class="scanner-grid">
       <div class="panel">
         <h3>Upload waste image</h3>
@@ -138,42 +249,185 @@ footer span{color:#b9d59f}
         <input class="file-input" id="fileInput" type="file" accept="image/*">
         <div class="upload-actions">
           <label for="fileInput">Choose image</label>
-          <button class="secondary-btn" id="analyzeBtn">Analyze waste</button>
+          <button class="secondary-btn" id="analyzeBtn">Analyze waste (+10 pts)</button>
         </div>
-        <div class="status" id="status">AI model is not connected yet. Add your trained model to enable image recognition.</div>
+        <div class="status" id="status">Loading AI model…</div>
       </div>
       <div class="panel">
         <h3>Analysis result</h3>
-        <p class="sub">Your predicted category and disposal guidance will appear here.</p>
+        <p class="sub">Your predicted category, points earned, and disposal guidance appear here.</p>
         <div class="result-box" id="result">
-          <div class="empty-result"><span>🌿</span><b>Ready to analyze</b><small>Upload an image to get started.</small></div>
+          <div class="empty-result"><span>🌿</span><b>Ready to analyze</b><small>Upload an image to earn +10 points.</small></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Public-Only Rewards Store Interface -->
+  <section class="section" id="rewardsStoreSection" hidden>
+    <div class="store-banner">
+      <div>
+        <h2>🛍️ Public EcoVision Rewards Store</h2>
+        <p>Exclusive to Public accounts — redeem points from scanned garbage photos, up to the 10,000,000-pt Hyper-EV.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="points-pill-lg">🪙 <span id="storePointsBalance">0</span> Points</div>
+        <button type="button" class="primary-btn" id="btnBackFromStore">← Back to Scanner</button>
+      </div>
+    </div>
+
+    <div class="rewards-grid" id="rewardsGrid"></div>
+
+    <div class="history-box">
+      <strong>🧾 Redeemed Items History</strong>
+      <ul class="history-list" id="purchaseHistoryList">
+        <li>No items redeemed yet. Scan garbage photos (+10 pts each) to buy rewards.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Separate Pickup Details Box -->
+  <section class="section" id="pickupRequestSection" data-public-only>
+    <div class="panel">
+      <h3>📋 Pickup Request Details</h3>
+      <p class="sub">After analysis, enter your name, location, and remarks. Submitting will take you to the map and use GPS to pin your pickup.</p>
+      <form id="pickupRequestForm">
+        <div class="pickup-form-grid">
+          <div class="field">
+            <label for="requesterName">Your Name</label>
+            <input id="requesterName" type="text" placeholder="e.g. Aarav Shrestha" required>
+          </div>
+          <div class="field">
+            <label for="requesterLocation">Waste Location</label>
+            <input id="requesterLocation" type="text" placeholder="e.g. Lagankhel, Lalitpur" required>
+          </div>
+          <div class="field full">
+            <label for="requesterRemarks">Remarks</label>
+            <textarea id="requesterRemarks" placeholder="e.g. Near the gate, 2 bags of sorted waste..."></textarea>
+          </div>
+        </div>
+        <div class="pickup-actions">
+          <button type="submit" class="secondary-btn">Submit &amp; Open Map with GPS</button>
+        </div>
+        <div class="pickup-feedback" id="pickupFeedback"></div>
+      </form>
     </div>
   </section>
 
   <section class="section" id="wasteMapSection" hidden>
-    <div class="section-head"><div><h2>Waste Collection Tracker</h2><p>Plan pickup and find nearby disposal points in Lalitpur.</p></div></div>
-    <div class="map-panel">
-      <div class="map-controls">
-        <select id="mapTrashType" aria-label="Select analyzed waste type">
-          <option value="organic">🍃 Organic</option><option value="plastic">🥤 Plastic</option><option value="paper">📄 Paper</option>
-          <option value="metal">🥫 Metal</option><option value="glass">🍾 Glass</option><option value="e-waste">🔋 E-waste</option>
-        </select>
-        <button id="btnSetGarbage">📍 Set pickup location</button>
-        <button id="btnGetTruckGPS">📍 Get truck GPS</button>
-        <button id="btnSetupTruckGPS">📡 Live truck GPS</button>
-        <button id="btnPlaceTruck">📌 Place truck on map</button>
-        <button id="btnShowDisposal">♻️ Disposal areas</button>
-        <button id="btnSimulate">🚛 Simulate pickup</button>
+    <div class="section-head">
+      <div>
+        <h2 id="trackerHeading">Live Truck Tracker</h2>
+        <p id="trackerSubtitle">Public view: live collection truck location and driver route.</p>
       </div>
-      <div class="map-status" id="mapStatus">Analyzed waste is ready for pickup planning.</div>
-      <div id="routeInfo">Route distance and estimated time will appear here.</div>
-      <div id="wasteMap" role="application" aria-label="Waste pickup and disposal map"></div>
+    </div>
+
+    <div class="map-panel" id="mapPanel">
+      <div class="driver-panel" id="driverControls">
+        <div class="driver-summary">
+          <div>
+            <strong>Driver Account:</strong> <span id="driverAccountLabel">DRV-101</span>
+            <span id="dutyBadge" class="duty-badge offline">OFF DUTY</span><br>
+            <span id="driverStatusText">Off duty. Click "Go On Duty" to start.</span>
+            <div class="driver-meta" id="driverPickupSummary">No citizen pickup request submitted yet.</div>
+          </div>
+          <div class="trips-box">
+            <strong id="tripsCompletedCount">0</strong>
+            <span>Trips Completed</span>
+          </div>
+        </div>
+        <div class="map-controls">
+          <button id="btnToggleDuty" class="btn-driver-duty">▶️ Go On Duty</button>
+          <button id="btnDriverToPickup" class="btn-driver-action" disabled>✅ Confirm &amp; Drive to Pickup</button>
+          <button id="btnDriverConfirmLoad" class="btn-driver-confirm" disabled>🗑️ Confirm Garbage Picked Up</button>
+          <button id="btnDriverToDisposal" class="btn-driver-action" disabled>♻️ Confirm &amp; Drive to Disposal</button>
+        </div>
+      </div>
+
+      <div class="public-banner">
+        <span id="mapStatus">🚛 Collection truck location and route are live.</span>
+        <span id="routeInfo">Distance &amp; ETA will update as the truck moves.</span>
+      </div>
+
+      <div id="wasteMap" role="application" aria-label="Waste collection truck map"></div>
     </div>
   </section>
 
-  <section class="section" id="categories">
+  <!-- Admin Disposal Recovery Console + AI-Played 2D Conveyor Box Sorter -->
+  <section class="section" id="adminRecoveryPage" hidden>
+    <div class="admin-shell">
+      <div class="admin-top">
+        <div>
+          <h2>🛡️ Admin Disposal Recovery Hub</h2>
+          <p id="adminSessionInfo">Signed in as ADM-101 · AI conveyor box sorting, 3R waste classifier, and post-disposal ideas.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="secondary-btn" id="btnDifferentWays3R">♻️ Different Ways to 3R</button>
+          <button type="button" class="primary-btn" id="btnExitAdmin">← Back to Public View</button>
+        </div>
+      </div>
+
+      <div class="panel" id="custom3RPanel" hidden style="background:#16293c;border-color:#2a4b6b;color:#e7f1fa;margin-bottom:16px">
+        <h3 style="color:#93d5ff">Classify Custom Waste &amp; Get 3R Tips</h3>
+        <form id="custom3RForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <input id="customWasteInput" type="text" placeholder="e.g. PET bottle, banana peel, old charger, tin can..." required style="flex:1;min-width:220px;border:1px solid #355d82;border-radius:10px;padding:10px 12px;background:#0f1d2b;color:#e7f1fa">
+          <button type="submit" class="secondary-btn">Classify &amp; Show 3R Tips</button>
+        </form>
+        <div id="custom3RResult" style="margin-top:14px;font-size:13px;line-height:1.65;color:#d6e6f5"></div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-card"><strong id="adminWasteCategory">Organic</strong><span>Latest Disposal Waste Type</span></div>
+        <div class="summary-card"><strong id="adminPickupLocation">Lagankhel, Lalitpur</strong><span>Latest Pickup Area</span></div>
+        <div class="summary-card"><strong id="adminDisposalHub">Lagankhel Disposal Area</strong><span>Target Disposal Hub</span></div>
+      </div>
+
+      <div class="game-box">
+        <div class="game-hud">
+          <div><strong>🤖 AI Conveyor Box Sorter</strong><span class="ai-badge" id="aiPilotState">AI AUTO-SORTING</span> — Crates move along the conveyor belt into labeled recovery boxes.</div>
+          <div>Score: <strong id="gameScore">0</strong> · Combo: <strong id="gameCombo">0</strong> · Missed: <strong id="gameMissed">0</strong></div>
+        </div>
+        <canvas id="adminGameCanvas" width="960" height="230"></canvas>
+        <div class="game-controls">
+          <button type="button" id="btnGamePause">⏸️ Pause AI</button>
+          <button type="button" id="btnGameReset" class="alt">🔄 Reset Belt</button>
+        </div>
+      </div>
+
+      <div class="idea-focus" id="activeCategoryIdeas">
+        <strong>Latest Waste Recovery Plan:</strong> Compost food scraps into bio-fertilizer, separate packaging streams, and log municipal reuse targets.
+      </div>
+
+      <div class="ideas-grid">
+        <article class="idea-card">
+          <h3>📉 Reduce Ideas</h3>
+          <ul>
+            <li>Audit incoming commercial packaging and shift to refillable bulk crates.</li>
+            <li>Encourage source-separated collection routes to cut contamination.</li>
+            <li>Track per-ward tonnage drops after disposal runs.</li>
+          </ul>
+        </article>
+        <article class="idea-card">
+          <h3>♻️ Recycle Ideas</h3>
+          <ul>
+            <li>Sort PET/HDPE plastics, clean paper, aluminum cans, and glass by color.</li>
+            <li>Partner with local baling centers for secondary raw material sales.</li>
+            <li>Divert batteries and e-waste to certified recovery contractors.</li>
+          </ul>
+        </article>
+        <article class="idea-card">
+          <h3>🔄 Reuse Ideas</h3>
+          <ul>
+            <li>Convert organic loads at disposal hubs into municipal compost or biogas.</li>
+            <li>Refurbish intact glass jars, pallets, and metal frames for community workshops.</li>
+            <li>Use crushed inert demolition/sorting rejects as sub-base fill.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories" data-public-only>
     <div class="section-head"><div><h2>Waste Categories</h2><p>Learn how to separate common types of waste.</p></div></div>
     <div class="categories">
       <article class="category"><div class="emoji">🍃</div><h3>Organic</h3><p>Food scraps, leaves and biodegradable waste. Compost where possible.</p></article>
@@ -185,7 +439,7 @@ footer span{color:#b9d59f}
     </div>
   </section>
 
-  <section class="section" id="tips">
+  <section class="section" id="tips" data-public-only>
     <div class="section-head"><div><h2>Small Actions, Greener Future</h2><p>Simple habits that make waste management better.</p></div></div>
     <div class="tips">
       <div class="tip"><div>🌱</div><b>Compost organic waste</b><p>Turn suitable food scraps and garden waste into compost.</p></div>
@@ -194,6 +448,34 @@ footer span{color:#b9d59f}
     </div>
   </section>
 </main>
+
+<!-- Account Switch Modal (Driver or Admin) -->
+<div class="modal-backdrop" id="accountLoginModal" aria-hidden="true">
+  <div class="modal-card">
+    <h3 id="loginModalTitle">🚛 Switch to Driver Account</h3>
+    <p id="loginModalHint">Demo credentials: Account <strong>DRV-101</strong> · Password <strong>1234</strong></p>
+    <form id="accountLoginForm">
+      <div class="field">
+        <label for="accountNumberInput">Account Number</label>
+        <input id="accountNumberInput" type="text" placeholder="e.g. DRV-101" required>
+      </div>
+      <div class="field">
+        <label for="accountPasswordInput">Password</label>
+        <input id="accountPasswordInput" type="password" placeholder="Enter password" required>
+      </div>
+      <label class="remember-row">
+        <input id="rememberLoginCheckbox" type="checkbox" checked>
+        Remember my login on this browser
+      </label>
+      <div class="modal-error" id="loginError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelLogin">Cancel</button>
+        <button type="submit" class="secondary-btn">Sign In</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <footer>♻ <b>EcoVision AI</b> · Technology for a <span>cleaner, greener tomorrow.</span></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -210,6 +492,102 @@ const modelURL='https://teachablemachine.withgoogle.com/models/XNE9-XB9U/';
 let selectedFile=null;
 let model=null;
 let scanCount=0,recycleCount=0;
+let lastWasteCategory='organic';
+
+// ========================
+// PUBLIC-ONLY POINTS & STORE
+// ========================
+const POINTS_KEY='ecovision_public_points';
+const HISTORY_KEY='ecovision_public_purchase_history';
+const PHOTO_REWARD_POINTS=10;
+const STORE_ITEMS=[
+  {id:'seeds',emoji:'🌱',name:'Native Seed Bomb Kit',desc:'Pollinator-friendly seeds for local gardens and planters.',cost:15},
+  {id:'tote',emoji:'🛍️',name:'Organic Cotton Tote Bag',desc:'Reusable heavy-duty shopping bag for zero-plastic errands.',cost:20},
+  {id:'mesh',emoji:'🧺',name:'Produce Mesh Bag Set',desc:'Washable 5-pack bags for fruits, greens, and bulk grains.',cost:25},
+  {id:'utensils',emoji:'🥢',name:'Bamboo Travel Utensils',desc:'Portable fork, spoon, chopsticks, and straw pouch.',cost:30},
+  {id:'bottle',emoji:'🫙',name:'Insulated Steel Bottle',desc:'Keep drinks cold or hot while cutting single-use PET bottles.',cost:35},
+  {id:'mug',emoji:'☕',name:'Zero-Waste Ceramic Mug',desc:'Cafe-ready reusable tumbler with silicone lid.',cost:45},
+  {id:'compost',emoji:'🪴',name:'Kitchen Compost Caddy',desc:'Odor-sealed countertop bin for organic scraps.',cost:50},
+  {id:'voucher',emoji:'🎫',name:'Local Transit Eco Voucher',desc:'Discounted municipal bus credit for low-carbon commuting.',cost:60},
+  {id:'solar',emoji:'🔋',name:'Solar Power Bank 10k',desc:'Compact dual-USB charger powered by sunlight.',cost:120},
+  {id:'pannier',emoji:'🚲',name:'Commuter Bike Pannier',desc:'Weatherproof rack bag for car-free daily errands.',cost:180},
+  {id:'lamp',emoji:'💡',name:'Smart LED Desk Lamp',desc:'Low-wattage eye-care lamp with auto-dimming.',cost:240},
+  {id:'hyper_ev',emoji:'🏎️',name:'EcoVision Hyper-EV Concept',desc:'Limited-edition zero-emission collector supercar with VIP charging pass.',cost:10000000,mythic:true}
+];
+
+function isPublicAccount(){return !isDriverLoggedIn && !isAdminLoggedIn;}
+function getPoints(){return Math.max(0,Number(localStorage.getItem(POINTS_KEY)||'0'));}
+function setPoints(pts){
+  const safe=Math.max(0,Number(pts)||0);
+  localStorage.setItem(POINTS_KEY,String(safe));
+  document.getElementById('navPointsCount').textContent=safe.toLocaleString();
+  document.getElementById('userPointsCount').textContent=safe.toLocaleString();
+  document.getElementById('storePointsBalance').textContent=safe.toLocaleString();
+  renderRewardsStore();
+}
+function getPurchaseHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');}catch(e){return[];}}
+function renderPurchaseHistory(){
+  const list=document.getElementById('purchaseHistoryList');
+  const history=getPurchaseHistory();
+  if(!history.length){
+    list.innerHTML='<li>No items redeemed yet. Scan garbage photos (+10 pts each) to buy rewards.</li>';
+    return;
+  }
+  list.innerHTML=history.slice().reverse().map(entry=>`<li><strong>${entry.name}</strong> (−${Number(entry.cost).toLocaleString()} pts) · <small>${entry.date}</small></li>`).join('');
+}
+function renderRewardsStore(){
+  const pts=getPoints();
+  const grid=document.getElementById('rewardsGrid');
+  grid.innerHTML=STORE_ITEMS.map(item=>`
+    <article class="reward-card ${item.mythic?'mythic':''}">
+      <div>
+        ${item.mythic?'<span class="mythic-tag">★ SPECIAL 10M GARAGE</span>':''}
+        <div class="reward-emoji">${item.emoji}</div>
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+      </div>
+      <div class="reward-footer">
+        <span class="reward-cost">🪙 ${item.cost.toLocaleString()} pts</span>
+        <button type="button" class="buy-btn" data-buy-id="${item.id}" ${pts<item.cost?'disabled':''}>${pts<item.cost?'Need more pts':'Buy with Points'}</button>
+      </div>
+    </article>
+  `).join('');
+  grid.querySelectorAll('[data-buy-id]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!isPublicAccount())return;
+      const item=STORE_ITEMS.find(i=>i.id===btn.dataset.buyId);
+      if(!item)return;
+      const current=getPoints();
+      if(current<item.cost)return;
+      setPoints(current-item.cost);
+      const history=getPurchaseHistory();
+      history.push({name:item.name,cost:item.cost,date:new Date().toLocaleString()});
+      localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+      renderPurchaseHistory();
+      alert(item.mythic
+        ? 'Unlocked the EcoVision Hyper-EV Concept for 10,000,000 points!'
+        : `Redeemed "${item.name}" for ${item.cost.toLocaleString()} points!`);
+    });
+  });
+}
+
+let storeOpen=false;
+function setStoreOpen(open){
+  const allowed=open && isPublicAccount();
+  storeOpen=allowed;
+  document.getElementById('rewardsStoreSection').hidden=!allowed;
+  document.getElementById('btnOpenStore').classList.toggle('active',allowed);
+  if(allowed){
+    renderRewardsStore();
+    renderPurchaseHistory();
+    document.getElementById('rewardsStoreSection').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+document.getElementById('btnOpenStore').addEventListener('click',()=>{
+  if(!isPublicAccount())return;
+  setStoreOpen(true);
+});
+document.getElementById('btnBackFromStore').addEventListener('click',()=>setStoreOpen(false));
 
 const disposalAdvice={
   organic:'Compost food scraps and garden waste where local facilities allow.',
@@ -220,35 +598,128 @@ const disposalAdvice={
   'e-waste':'Take it to an authorized electronics or battery collection point; do not put it in household recycling.'
 };
 
+const categoryRecoveryNotes={
+  organic:'Reduce food over-ordering; Recycle via compost/biogas; Reuse cured compost for parks.',
+  plastic:'Reduce single-use wraps; Recycle PET/HDPE bales; Reuse sturdy containers for storage.',
+  paper:'Reduce printed sheets; Recycle clean cardboard; Reuse boxboard as packing fill.',
+  metal:'Reduce scrap offcuts; Recycle aluminum/steel cans; Reuse intact brackets & drums.',
+  glass:'Reduce disposable bottles; Recycle cullet glass; Reuse clean jars for refill hubs.',
+  'e-waste':'Reduce premature upgrades; Recycle circuit/battery metals; Reuse working components.'
+};
+
+const detailed3RTips={
+  organic:{
+    reduce:['Plan meal portions and store produce properly to cut kitchen spoilage.','Buy only what can be cooked before expiration.'],
+    recycle:['Compost food scraps and yard trimmings in an aerobic bin or municipal windrow.','Send high-volume wet waste to anaerobic digestion / biogas plants.'],
+    reuse:['Cure compost and apply it as topsoil in parks, planters, or nurseries.','Use crushed dry leaves as mulch to lock in soil moisture.']
+  },
+  plastic:{
+    reduce:['Replace single-use bags, wraps, and cutlery with refillable containers.','Choose concentrated refills to shrink resin weight per use.'],
+    recycle:['Rinse food residue, separate PET/HDPE from films, and bale by resin code.','Deliver clean rigid plastics to certified local recyclers.'],
+    reuse:['Repurpose sturdy tubs and jugs for hardware, seeds, or cleaning supplies.','Use clean bottles as self-watering planters before recycling.']
+  },
+  paper:{
+    reduce:['Switch to digital receipts/invoices and double-sided printing.','Flatten and reuse shipping cartons instead of ordering new mailers.'],
+    recycle:['Keep newspapers, office sheets, and corrugated cardboard dry and oil-free.','Bundle clean fibers for pulping and paperboard recovery.'],
+    reuse:['Use cardboard offcuts as protective interleaving or drawer liners.','Repurpose one-sided printouts as scratch pads.']
+  },
+  metal:{
+    reduce:['Prefer bulk-dispensed ingredients over small tins where possible.','Maintain equipment and coatings to prevent early corrosion scrap.'],
+    recycle:['Empty and rinse aluminum/steel cans; separate ferrous vs. non-ferrous scrap.','Send sorted alloys to licensed smelters for closed-loop recovery.'],
+    reuse:['Recondition intact drums for spill containment or tool storage.','Reuse brackets, bolts, and sheet offcuts in repair workshops.']
+  },
+  glass:{
+    reduce:['Favor returnable deposit bottles and refill stations.','Use protective sleeves to prevent breakage during transport.'],
+    recycle:['Sort clear, green, and amber cullet separately to avoid tint contamination.','Keep broken glass sealed in rigid containers for safe processing.'],
+    reuse:['Sterilize intact jars for pantry storage, spices, or bulk refills.','Use undamaged bottles as carafes or propagation vessels.']
+  },
+  'e-waste':{
+    reduce:['Extend device lifespan with battery replacements, repairs, and OS updates.','Avoid buying redundant chargers or adapters.'],
+    recycle:['Drop off batteries, cables, and boards at authorized e-waste recyclers.','Never burn or crush lithium cells in standard bins.'],
+    reuse:['Wipe data and donate working phones, monitors, or peripherals.','Harvest usable fans, screws, or power bricks through certified refurbishers.']
+  }
+};
+
 function normalizeCategory(label){
-  const value=label.toLowerCase().replace(/[^a-z]/g,'');
-  if(value.includes('organic')||value.includes('food')||value.includes('compost'))return 'organic';
-  if(value.includes('plastic'))return 'plastic';
-  if(value.includes('paper')||value.includes('cardboard'))return 'paper';
-  if(value.includes('metal')||value.includes('can'))return 'metal';
-  if(value.includes('glass'))return 'glass';
-  if(value.includes('ewaste')||value.includes('electronic')||value.includes('battery'))return 'e-waste';
+  const value=String(label||'').toLowerCase().replace(/[^a-z]/g,'');
+  if(value.includes('organic')||value.includes('food')||value.includes('compost')||value.includes('bio'))return 'organic';
+  if(value.includes('plastic')||value.includes('pet')||value.includes('bottle'))return 'plastic';
+  if(value.includes('paper')||value.includes('cardboard')||value.includes('carton'))return 'paper';
+  if(value.includes('metal')||value.includes('can')||value.includes('aluminum')||value.includes('tin'))return 'metal';
+  if(value.includes('glass')||value.includes('jar'))return 'glass';
+  if(value.includes('ewaste')||value.includes('electronic')||value.includes('battery')||value.includes('wire'))return 'e-waste';
   return null;
+}
+
+function classifyUserWasteInput(rawText){
+  const normalized=normalizeCategory(rawText);
+  if(normalized)return normalized;
+  const text=String(rawText||'').toLowerCase();
+  if(/(apple|banana|peel|leaf|leaves|vegetable|fruit|rice|leftover|compost|soil)/.test(text))return 'organic';
+  if(/(bottle|bag|wrapper|straw|container|cup|pet|hdpe|polythene|styrofoam)/.test(text))return 'plastic';
+  if(/(cardboard|box|newspaper|magazine|book|carton|tissue|receipt)/.test(text))return 'paper';
+  if(/(can|tin|aluminum|aluminium|steel|iron|copper|brass|foil|nail)/.test(text))return 'metal';
+  if(/(jar|glass|mirror|window|tumbler)/.test(text))return 'glass';
+  if(/(phone|laptop|battery|charger|cable|wire|tv|pcb|circuit|bulb|led)/.test(text))return 'e-waste';
+  return 'organic';
+}
+
+function renderCustom3RCard(rawInput,category){
+  const tips=detailed3RTips[category]||detailed3RTips.organic;
+  const safeInput=String(rawInput).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const fmt=items=>items.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('custom3RResult').innerHTML=
+    `<div style="margin-bottom:8px"><strong>Input:</strong> "${safeInput}" → <span class="pill">${category.toUpperCase()}</span></div>`+
+    `<div class="ideas-grid" style="margin-top:8px">`+
+      `<div class="idea-card"><h3>📉 Reduce</h3><ul>${fmt(tips.reduce)}</ul></div>`+
+      `<div class="idea-card"><h3>♻️ Recycle</h3><ul>${fmt(tips.recycle)}</ul></div>`+
+      `<div class="idea-card"><h3>🔄 Reuse</h3><ul>${fmt(tips.reuse)}</ul></div>`+
+    `</div>`;
+}
+
+function fallbackAnalyzeImage(imgEl){
+  const canvas=document.createElement('canvas');
+  canvas.width=64;canvas.height=64;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(imgEl,0,0,64,64);
+  const {data}=ctx.getImageData(0,0,64,64);
+  let rSum=0,gSum=0,bSum=0,bright=0,dark=0,count=0;
+  for(let i=0;i<data.length;i+=4){
+    const r=data[i],g=data[i+1],b=data[i+2];
+    rSum+=r;gSum+=g;bSum+=b;
+    const lum=(r+g+b)/3;
+    if(lum>200)bright++;
+    if(lum<55)dark++;
+    count++;
+  }
+  const rAvg=rSum/count,gAvg=gSum/count,bAvg=bSum/count;
+  const brightRatio=bright/count,darkRatio=dark/count;
+  if(darkRatio>0.45)return{category:'e-waste',confidence:62};
+  if(gAvg>rAvg*1.12 && gAvg>bAvg*1.08)return{category:'organic',confidence:66};
+  if(brightRatio>0.42 && Math.abs(rAvg-gAvg)<20)return{category:'paper',confidence:64};
+  if(bAvg>rAvg*1.12 && bAvg>=gAvg*0.95)return{category:'plastic',confidence:61};
+  if(Math.abs(rAvg-gAvg)<14 && Math.abs(gAvg-bAvg)<14)return{category:'metal',confidence:60};
+  return{category:'glass',confidence:58};
 }
 
 function showFile(file){
   if(!file || !file.type.startsWith('image/')){statusText.textContent='Please select a valid image file.';return;}
   selectedFile=file;
   const reader=new FileReader();
-  reader.onload=e=>{preview.src=e.target.result;preview.hidden=false;uploadContent.hidden=true;};
+  reader.onload=e=>{preview.crossOrigin='anonymous';preview.src=e.target.result;preview.hidden=false;uploadContent.hidden=true;};
   reader.readAsDataURL(file);
-  statusText.textContent=model?'Image ready to analyze.':'Image ready. The AI model is still loading.';
-  result.innerHTML='<div class="empty-result"><span>🖼️</span><b>Image uploaded</b><small>Click “Analyze waste” to get a prediction.</small></div>';
+  statusText.textContent=model?'Image ready to analyze.':'Image ready (backup visual classifier active if model fails).';
+  result.innerHTML='<div class="empty-result"><span>🖼️</span><b>Image uploaded</b><small>Click “Analyze waste (+10 pts)” to earn points.</small></div>';
 }
 
 async function loadModel(){
   try{
-    if(!window.tmImage){throw new Error('The model library did not load.');}
+    if(!window.tmImage)throw new Error('tmImage missing');
     model=await tmImage.load(modelURL+'model.json',modelURL+'metadata.json');
     statusText.textContent=selectedFile?'Image ready to analyze.':'AI model ready. Choose an image to get started.';
   }catch(error){
-    statusText.textContent='Could not load the AI model. Check your connection and try refreshing the page.';
-    console.error('Teachable Machine model failed to load:',error);
+    statusText.textContent='Remote AI model unavailable — backup visual classifier is ready.';
+    console.warn('Teachable Machine fallback active:',error);
   }
 }
 
@@ -258,29 +729,44 @@ dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.style.borde
 dropZone.addEventListener('dragleave',()=>dropZone.style.borderColor='var(--green-border)');
 dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.style.borderColor='var(--green-border)';showFile(e.dataTransfer.files[0]);});
 
-document.getElementById('analyzeBtn').addEventListener('click',async()=>{
+analyzeBtn.addEventListener('click',async()=>{
   if(!selectedFile){statusText.textContent='Choose an image before analyzing.';return;}
-  if(!model){statusText.textContent='The AI model is not ready yet. Please try again in a moment.';return;}
   analyzeBtn.disabled=true;
   statusText.textContent='Analyzing image…';
   try{
-    await preview.decode();
-    const predictions=await model.predict(preview);
-    predictions.sort((a,b)=>b.probability-a.probability);
-    const best=predictions[0];
-    const category=normalizeCategory(best.className);
-    const categoryName=category?category[0].toUpperCase()+category.slice(1):best.className;
-    const confidence=Math.round(best.probability*100);
-    const safeName=String(categoryName).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    if(preview.decode)await preview.decode();
+    let category=null,confidence=0,labelText='',usedFallback=false;
+    if(model){
+      const predictions=await model.predict(preview);
+      predictions.sort((a,b)=>b.probability-a.probability);
+      const best=predictions[0];
+      category=normalizeCategory(best.className);
+      confidence=Math.round(best.probability*100);
+      labelText=category?category[0].toUpperCase()+category.slice(1):best.className;
+    }
+    if(!category){
+      const fb=fallbackAnalyzeImage(preview);
+      category=fb.category;confidence=fb.confidence;
+      labelText=category[0].toUpperCase()+category.slice(1);
+      usedFallback=true;
+    }
+    lastWasteCategory=category||'organic';
+    const safeName=String(labelText).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     scanCount++;
     document.getElementById('scanCount').textContent=scanCount;
-    if(['plastic','paper','metal','glass'].includes(category)){
-      recycleCount++;
-      document.getElementById('recycleCount').textContent=recycleCount;
+    if(['plastic','paper','metal','glass'].includes(category)){recycleCount++;document.getElementById('recycleCount').textContent=recycleCount;}
+    let rewardBadge='';
+    if(isPublicAccount()){
+      const nextPts=getPoints()+PHOTO_REWARD_POINTS;
+      setPoints(nextPts);
+      rewardBadge=` · +${PHOTO_REWARD_POINTS} pts`;
+      statusText.textContent=`Analysis complete! Earned +${PHOTO_REWARD_POINTS} public points (Balance: ${nextPts.toLocaleString()} pts).`;
+    }else{
+      statusText.textContent='Analysis complete (points are only awarded to Public accounts).';
     }
-    result.innerHTML='<div class="result-top"><div class="result-type">'+safeName+'</div><span class="pill">'+confidence+'% confidence</span></div><div class="meter"><div style="width:'+confidence+'%"></div></div><h4>Disposal guidance</h4><p>'+(disposalAdvice[category]||'Check your local waste guidelines for the safest way to dispose of this item.')+'</p>';
-    statusText.textContent='Analysis complete.';
-    revealWasteMap(category);
+    result.innerHTML='<div class="result-top"><div class="result-type">'+safeName+'</div><span class="pill">'+confidence+'%'+rewardBadge+'</span></div><div class="meter"><div style="width:'+confidence+'%"></div></div><h4>Disposal guidance</h4><p>'+(disposalAdvice[category]||'Check local waste guidelines.')+'</p>'+(usedFallback?'<small style="color:var(--muted)">Using backup visual classifier.</small>':'');
+    document.getElementById('pickupRequestSection').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('requesterName').focus();
   }catch(error){
     statusText.textContent='Analysis failed. Please try another image.';
     console.error('Image analysis failed:',error);
@@ -289,124 +775,625 @@ document.getElementById('analyzeBtn').addEventListener('click',async()=>{
   }
 });
 
+// ========================
+// ACCOUNTS, REALISTIC MAP & TRUCK
+// ========================
 const LALITPUR_CENTER=[27.6644,85.3188];
+const AVG_SPEED_KMH=25;
+const DRIVER_ACCOUNTS={'DRV-101':'1234','DRV-102':'5678'};
+const ADMIN_ACCOUNTS={'ADM-101':'admin123'};
+const DRIVER_SESSION_KEY='ecovision_driver_session';
+const ADMIN_SESSION_KEY='ecovision_admin_session';
+const SAVED_DRIVER_KEY='ecovision_saved_driver_account';
+const SAVED_ADMIN_KEY='ecovision_saved_admin_account';
+const PICKUP_REQUEST_KEY='ecovision_pickup_request';
 const disposalSites=[
   {name:'Patan Recycling Hub',coords:[27.6725,85.3252]},
   {name:'Jawalakhel Waste Transfer Point',coords:[27.6736,85.3125]},
   {name:'Satdobato Collection Center',coords:[27.6584,85.3248]},
   {name:'Lagankhel Disposal Area',coords:[27.6672,85.3211]}
 ];
-let wasteMap=null,garbageMarker=null,truckMarker=null,routeLine=null,disposalLayer=null;
-let placingTruck=false,disposalVisible=false,gpsWatchId=null,simulationTimer=null,routeRequestId=0;
+
+let wasteMap=null,truckMarker=null,pickupMarker=null,routeLine=null,routeCasing=null,disposalLayer=null;
+let animFrameId=null,isDriverLoggedIn=false,activeDriverAccount=null,isOnDuty=false;
+let isAdminLoggedIn=false,activeAdminAccount=null,pendingLoginRole='driver';
+let currentTruckHeading=0;
+
+const pickupRequestForm=document.getElementById('pickupRequestForm');
+const requesterName=document.getElementById('requesterName');
+const requesterLocation=document.getElementById('requesterLocation');
+const requesterRemarks=document.getElementById('requesterRemarks');
+const pickupFeedback=document.getElementById('pickupFeedback');
+const driverPickupSummary=document.getElementById('driverPickupSummary');
+
 const mapSection=document.getElementById('wasteMapSection');
+const mapPanel=document.getElementById('mapPanel');
+const trackerHeading=document.getElementById('trackerHeading');
+const trackerSubtitle=document.getElementById('trackerSubtitle');
+const btnSwitchAccount=document.getElementById('btnSwitchAccount');
+const btnSwitchAdmin=document.getElementById('btnSwitchAdmin');
+const adminRecoveryPage=document.getElementById('adminRecoveryPage');
+const adminSessionInfo=document.getElementById('adminSessionInfo');
+const btnExitAdmin=document.getElementById('btnExitAdmin');
+
+const driverControls=document.getElementById('driverControls');
+const driverAccountLabel=document.getElementById('driverAccountLabel');
+const tripsCompletedCount=document.getElementById('tripsCompletedCount');
+const dutyBadge=document.getElementById('dutyBadge');
+const driverStatusText=document.getElementById('driverStatusText');
+const btnToggleDuty=document.getElementById('btnToggleDuty');
+const btnDriverToPickup=document.getElementById('btnDriverToPickup');
+const btnDriverConfirmLoad=document.getElementById('btnDriverConfirmLoad');
+const btnDriverToDisposal=document.getElementById('btnDriverToDisposal');
 const mapStatus=document.getElementById('mapStatus');
 const routeInfo=document.getElementById('routeInfo');
-const mapTrashType=document.getElementById('mapTrashType');
 
-function revealWasteMap(category){
-  mapSection.hidden=false;
-  if(category && [...mapTrashType.options].some(option=>option.value===category))mapTrashType.value=category;
-  if(!wasteMap){
-    wasteMap=L.map('wasteMap').setView(LALITPUR_CENTER,14);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(wasteMap);
-    disposalLayer=L.layerGroup();
-    wasteMap.on('click',event=>{
-      if(!placingTruck)return;
-      setTruckLocation(event.latlng.lat,event.latlng.lng);
-      placingTruck=false;
-      document.getElementById('btnPlaceTruck').classList.remove('active');
-      mapStatus.textContent='Truck placed. The pickup route is being updated.';
-    });
-    setGarbageLocation(...LALITPUR_CENTER);
-    setTruckLocation(LALITPUR_CENTER[0]+.008,LALITPUR_CENTER[1]-.01);
-  }
-  setTimeout(()=>wasteMap.invalidateSize(),100);
-  mapSection.scrollIntoView({behavior:'smooth',block:'start'});
+const accountLoginModal=document.getElementById('accountLoginModal');
+const loginModalTitle=document.getElementById('loginModalTitle');
+const loginModalHint=document.getElementById('loginModalHint');
+const accountLoginForm=document.getElementById('accountLoginForm');
+const accountNumberInput=document.getElementById('accountNumberInput');
+const accountPasswordInput=document.getElementById('accountPasswordInput');
+const rememberLoginCheckbox=document.getElementById('rememberLoginCheckbox');
+const loginError=document.getElementById('loginError');
+const btnCancelLogin=document.getElementById('btnCancelLogin');
+
+function getSavedPickupRequest(){try{return JSON.parse(localStorage.getItem(PICKUP_REQUEST_KEY)||'null');}catch(e){return null;}}
+function renderDriverPickupSummary(req){
+  driverPickupSummary.textContent=req?`Pickup: ${req.location} · By: ${req.name} · Waste: ${req.category} · Remarks: ${req.remarks||'None'}`:'No citizen pickup request submitted yet.';
 }
-
-function makeMapIcon(emoji){return L.divIcon({className:'map-emoji-icon',html:emoji,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});}
-function setMapStatus(message){mapStatus.textContent=message;}
-function distanceKm(a,b){const radians=value=>value*Math.PI/180;const dLat=radians(b.lat-a.lat),dLng=radians(b.lng-a.lng);const h=Math.sin(dLat/2)**2+Math.cos(radians(a.lat))*Math.cos(radians(b.lat))*Math.sin(dLng/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
+function syncAdminRecoverySummary(){
+  const req=getSavedPickupRequest();
+  const cat=req?.category||lastWasteCategory||'organic';
+  document.getElementById('adminWasteCategory').textContent=cat[0].toUpperCase()+cat.slice(1);
+  document.getElementById('adminPickupLocation').textContent=req?.location||'Lagankhel, Lalitpur';
+  const hub=truckMarker?nearestDisposal(truckMarker.getLatLng()).name:'Lagankhel Disposal Area';
+  document.getElementById('adminDisposalHub').textContent=hub;
+  document.getElementById('activeCategoryIdeas').innerHTML=`<strong>${cat.toUpperCase()} Recovery Plan:</strong> ${categoryRecoveryNotes[cat]||categoryRecoveryNotes.organic}`;
+}
+function getDriverTrips(account){return account?Number(localStorage.getItem(`ecovision_trips_${account}`)||'0'):0;}
+function setDriverTrips(account,count){
+  if(!account)return;
+  localStorage.setItem(`ecovision_trips_${account}`,String(count));
+  tripsCompletedCount.textContent=count;
+}
+function makeTruckIcon(){
+  const svg=`<svg width="36" height="36" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="16" width="34" height="24" rx="5" fill="#15803d" stroke="#052e16" stroke-width="2.5"/>
+    <rect x="11" y="21" width="24" height="14" rx="2" fill="#4ade80" opacity=".45"/>
+    <path d="M40 22h11l6 9v9H40V22z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M44 25h6l4 6h-10v-6z" fill="#38bdf8"/>
+    <circle cx="18" cy="43" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="49" cy="43" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+  </svg>`;
+  return L.divIcon({
+    className:'',
+    html:`<div class="truck-marker-wrap"><div class="truck-shadow"></div><div class="truck-rotator" id="truckRotator" style="transform:rotate(${currentTruckHeading}deg)"><div class="truck-heading-dot"></div>${svg}</div></div>`,
+    iconSize:[54,54],iconAnchor:[27,27],popupAnchor:[0,-24]
+  });
+}
+function makeHubIcon(label){return L.divIcon({className:'',html:`<div class="hub-pin">♻️ ${label}</div>`,iconSize:[120,28],iconAnchor:[60,14]});}
+function makePickupIcon(){return L.divIcon({className:'',html:`<div class="pickup-pin">🗑️ Pickup</div>`,iconSize:[76,28],iconAnchor:[38,14]});}
+function setTruckHeading(from,to){
+  const dx=to.lng-from.lng,dy=to.lat-from.lat;
+  if(Math.abs(dx)<1e-7 && Math.abs(dy)<1e-7)return;
+  currentTruckHeading=Math.atan2(dx,dy)*(180/Math.PI);
+  const el=document.getElementById('truckRotator');
+  if(el)el.style.transform=`rotate(${currentTruckHeading}deg)`;
+}
+function distanceKm(a,b){
+  const r=v=>v*Math.PI/180,dLat=r(b.lat-a.lat),dLng=r(b.lng-a.lng);
+  const h=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLng/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
+function polylineDistanceKm(coords){let t=0;for(let i=1;i<coords.length;i++)t+=distanceKm(L.latLng(...coords[i-1]),L.latLng(...coords[i]));return t;}
+function formatEta(minutes){
+  if(minutes<1)return `${Math.max(1,Math.round(minutes*60))} sec`;
+  const mins=Math.floor(minutes),secs=Math.round((minutes-mins)*60);
+  return secs>0?`${mins} min ${secs} sec`:`${mins} min`;
+}
+function updateLiveTelemetry(remainingKm,prefix='Remaining',speedKmh=AVG_SPEED_KMH){
+  const safeKm=Math.max(0,remainingKm);
+  const etaText=safeKm===0?'0 sec':formatEta((safeKm/speedKmh)*60);
+  routeInfo.textContent=`${prefix}: ${safeKm.toFixed(2)} km | Est. time: ${etaText}`;
+}
+function nearestDisposal(latlng){return disposalSites.reduce((best,site)=>distanceKm(latlng,L.latLng(...site.coords))<distanceKm(latlng,L.latLng(...best.coords))?site:best,disposalSites[0]);}
 async function getRoadRoute(start,end){
   const url=`https://router.project-osrm.org/route/v1/driving/${start.lng},${start.lat};${end.lng},${end.lat}?overview=full&geometries=geojson`;
   const response=await fetch(url);
   if(!response.ok)throw new Error('Route service unavailable');
   const data=await response.json();
   if(!data.routes?.length)throw new Error('No road route found');
-  return {coords:data.routes[0].geometry.coordinates.map(point=>[point[1],point[0]]),distanceKm:data.routes[0].distance/1000};
+  return{coords:data.routes[0].geometry.coordinates.map(p=>[p[1],p[0]]),distanceKm:data.routes[0].distance/1000};
 }
-function setGarbageLocation(lat,lng){
-  if(garbageMarker)garbageMarker.setLatLng([lat,lng]);
-  else garbageMarker=L.marker([lat,lng],{icon:makeMapIcon('🗑️'),draggable:true}).addTo(wasteMap).bindPopup('Waste pickup point (drag to adjust)');
-  garbageMarker.off('dragend').on('dragend',updatePickupRoute);
-  updatePickupRoute();
+function stopTruckSimulation(){if(animFrameId){cancelAnimationFrame(animFrameId);animFrameId=null;}}
+async function geocodeLocationText(query){
+  const url=`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+  const res=await fetch(url);
+  if(!res.ok)throw new Error('Geocoding failed');
+  const items=await res.json();
+  return items?.length?[Number(items[0].lat),Number(items[0].lon)]:null;
 }
-function setTruckLocation(lat,lng){
-  if(truckMarker)truckMarker.setLatLng([lat,lng]);
-  else truckMarker=L.marker([lat,lng],{icon:makeMapIcon('🚛')}).addTo(wasteMap).bindPopup('Collection truck');
-  updatePickupRoute();
+
+function drawRouteLines(coords,color){
+  if(!routeCasing)routeCasing=L.polyline(coords,{color:'#0f172a',weight:9,opacity:.32,lineCap:'round',lineJoin:'round'}).addTo(wasteMap);
+  else routeCasing.setLatLngs(coords);
+  if(!routeLine)routeLine=L.polyline(coords,{color,weight:5,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(wasteMap);
+  else routeLine.setLatLngs(coords).setStyle({color,dashArray:null});
 }
-async function updatePickupRoute(){
-  if(!wasteMap||!garbageMarker||!truckMarker)return;
-  const requestId=++routeRequestId,start=truckMarker.getLatLng(),end=garbageMarker.getLatLng();
-  setMapStatus('Calculating pickup route…');
+
+async function syncRouteToPickup(statusMsg){
+  if(!wasteMap||!truckMarker||!pickupMarker)return;
+  stopTruckSimulation();
+  const start=truckMarker.getLatLng(),end=pickupMarker.getLatLng();
+  setTruckHeading(start,end);
+  const color=isDriverLoggedIn?'#4ade80':'#16a34a';
   try{
     const route=await getRoadRoute(start,end);
-    if(requestId!==routeRequestId)return;
-    if(routeLine)routeLine.setLatLngs(route.coords);
-    else routeLine=L.polyline(route.coords,{color:'#2e7d32',weight:5,opacity:.85}).addTo(wasteMap);
-    routeInfo.textContent=`Road distance: ${route.distanceKm.toFixed(2)} km | Estimated arrival: ~${Math.max(1,Math.round(route.distanceKm/25*60))} min`;
-    setMapStatus(`Route ready for ${mapTrashType.options[mapTrashType.selectedIndex].text.replace(/^\\S+\\s*/, '')} waste.`);
-  }catch(error){
-    if(requestId!==routeRequestId)return;
-    const coords=[[start.lat,start.lng],[end.lat,end.lng]];
-    if(routeLine)routeLine.setLatLngs(coords);else routeLine=L.polyline(coords,{color:'#2e7d32',weight:5,dashArray:'8, 8'}).addTo(wasteMap);
-    routeInfo.textContent=`Approx. distance: ${distanceKm(start,end).toFixed(2)} km (straight-line fallback)`;
-    setMapStatus('Road routing is unavailable; showing an approximate straight-line route.');
+    drawRouteLines(route.coords,color);
+    updateLiveTelemetry(route.distanceKm,'Driver route to pickup');
+  }catch(e){
+    const fallback=[[start.lat,start.lng],[end.lat,end.lng]];
+    drawRouteLines(fallback,color);
+    routeLine.setStyle({dashArray:'8, 8'});
+    updateLiveTelemetry(distanceKm(start,end),'Approx. to pickup');
+  }
+  driverStatusText.textContent=statusMsg;
+  mapStatus.textContent=statusMsg;
+}
+
+function applyAccountView(){
+  const publicOnlyPoints=isPublicAccount();
+  document.getElementById('btnOpenStore').hidden=!publicOnlyPoints;
+  document.getElementById('publicPointsStat').hidden=!publicOnlyPoints;
+  if(!publicOnlyPoints)setStoreOpen(false);
+
+  const publicSections=document.querySelectorAll('.hero, #dashboard, #scanner, [data-public-only]');
+  adminRecoveryPage.hidden=!isAdminLoggedIn;
+  btnSwitchAdmin.classList.toggle('active',isAdminLoggedIn);
+  btnSwitchAdmin.textContent=isAdminLoggedIn?'🚪 Exit Admin':'🛡️ Admin Account';
+
+  if(isAdminLoggedIn){
+    publicSections.forEach(el=>{el.hidden=true;});
+    mapSection.hidden=true;
+    btnSwitchAccount.classList.remove('active');
+    btnSwitchAccount.textContent='🔐 Driver Account';
+    adminSessionInfo.textContent=`Signed in as ${activeAdminAccount} · AI conveyor box sorting, 3R waste classifier, and post-disposal ideas.`;
+    syncAdminRecoverySummary();
+    startAdminGame();
+    if(window.location.hash!=='#admin-recovery')history.replaceState(null,'','#admin-recovery');
+    return;
+  }
+
+  stopAdminGame();
+  if(window.location.hash==='#admin-recovery')history.replaceState(null,'','#dashboard');
+
+  publicSections.forEach(el=>{el.hidden=isDriverLoggedIn;});
+  mapSection.hidden=false;
+  mapPanel.classList.toggle('driver-theme',isDriverLoggedIn);
+  driverControls.classList.toggle('open',isDriverLoggedIn);
+  btnSwitchAccount.classList.toggle('active',isDriverLoggedIn);
+
+  if(isDriverLoggedIn){
+    trackerHeading.textContent=`Driver Console (${activeDriverAccount})`;
+    trackerSubtitle.textContent='Driver account: pickup request, route, controls & completed trips.';
+    btnSwitchAccount.textContent='🚪 Public Account';
+    driverAccountLabel.textContent=activeDriverAccount;
+    tripsCompletedCount.textContent=getDriverTrips(activeDriverAccount);
+    renderDriverPickupSummary(getSavedPickupRequest());
+  }else{
+    isOnDuty=false;stopTruckSimulation();
+    dutyBadge.textContent='OFF DUTY';dutyBadge.classList.add('offline');
+    btnToggleDuty.textContent='▶️ Go On Duty';btnToggleDuty.classList.remove('on');
+    btnDriverToPickup.disabled=true;btnDriverConfirmLoad.disabled=true;btnDriverToDisposal.disabled=true;
+    trackerHeading.textContent='Live Truck Tracker';
+    trackerSubtitle.textContent='Public view: live collection truck location and driver route.';
+    btnSwitchAccount.textContent='🔐 Driver Account';
+    mapStatus.textContent='🚛 Collection truck location and route are live.';
+  }
+
+  if(wasteMap){
+    if(isDriverLoggedIn){
+      if(pickupMarker && !wasteMap.hasLayer(pickupMarker))pickupMarker.addTo(wasteMap);
+      if(disposalLayer && !wasteMap.hasLayer(disposalLayer))disposalLayer.addTo(wasteMap);
+      if(routeCasing && !wasteMap.hasLayer(routeCasing))routeCasing.addTo(wasteMap);
+      if(routeLine){if(!wasteMap.hasLayer(routeLine))routeLine.addTo(wasteMap);routeLine.setStyle({color:'#4ade80'});}
+      if(truckMarker?.dragging)truckMarker.dragging.enable();
+    }else{
+      if(pickupMarker && wasteMap.hasLayer(pickupMarker))wasteMap.removeLayer(pickupMarker);
+      if(disposalLayer && wasteMap.hasLayer(disposalLayer))wasteMap.removeLayer(disposalLayer);
+      if(routeCasing && !wasteMap.hasLayer(routeCasing))routeCasing.addTo(wasteMap);
+      if(routeLine){if(!wasteMap.hasLayer(routeLine))routeLine.addTo(wasteMap);routeLine.setStyle({color:'#16a34a'});}
+      if(truckMarker?.dragging)truckMarker.dragging.disable();
+    }
+    setTimeout(()=>wasteMap.invalidateSize(),100);
   }
 }
-function nearestDisposal(latlng){return disposalSites.reduce((nearest,site)=>distanceKm(latlng,L.latLng(...site.coords))<distanceKm(latlng,L.latLng(...nearest.coords))?site:nearest,disposalSites[0]);}
-function stopTruckSimulation(){if(simulationTimer){clearInterval(simulationTimer);simulationTimer=null;}document.getElementById('btnSimulate').classList.remove('active');}
-function animateTruck(coords,onDone){let index=0;stopTruckSimulation();simulationTimer=setInterval(()=>{if(index>=coords.length){stopTruckSimulation();onDone();return;}truckMarker.setLatLng(coords[index]);if(routeLine)routeLine.setLatLngs(coords.slice(index));index++;},120);}
 
-document.getElementById('btnSetGarbage').addEventListener('click',()=>{
-  if(!navigator.geolocation){setGarbageLocation(...LALITPUR_CENTER);wasteMap.setView(LALITPUR_CENTER,15);return;}
-  navigator.geolocation.getCurrentPosition(position=>{const {latitude,longitude}=position.coords;setGarbageLocation(latitude,longitude);wasteMap.setView([latitude,longitude],15);setMapStatus('Pickup location set from your device.');},()=>{setGarbageLocation(...LALITPUR_CENTER);wasteMap.setView(LALITPUR_CENTER,15);setMapStatus('Using the default Lalitpur pickup location; drag the marker to adjust.');});
-});
-document.getElementById('btnGetTruckGPS').addEventListener('click',()=>{
-  if(!navigator.geolocation){setMapStatus('Geolocation is not supported by this browser.');return;}
-  navigator.geolocation.getCurrentPosition(position=>{const {latitude,longitude}=position.coords;setTruckLocation(latitude,longitude);wasteMap.panTo([latitude,longitude]);setMapStatus('Truck location updated from GPS.');},()=>setMapStatus('Could not get truck GPS. Allow location access or place the truck manually.'));
-});
-document.getElementById('btnSetupTruckGPS').addEventListener('click',event=>{
-  if(!navigator.geolocation){setMapStatus('Geolocation is not supported by this browser.');return;}
-  if(gpsWatchId!==null){navigator.geolocation.clearWatch(gpsWatchId);gpsWatchId=null;event.currentTarget.classList.remove('active');setMapStatus('Live truck GPS tracking stopped.');return;}
-  gpsWatchId=navigator.geolocation.watchPosition(position=>{setTruckLocation(position.coords.latitude,position.coords.longitude);setMapStatus('Live truck GPS tracking is active.');},()=>setMapStatus('Live GPS failed. Check browser location permissions.'),{enableHighAccuracy:true});
-  event.currentTarget.classList.add('active');
-});
-document.getElementById('btnPlaceTruck').addEventListener('click',event=>{placingTruck=!placingTruck;event.currentTarget.classList.toggle('active',placingTruck);setMapStatus(placingTruck?'Click anywhere on the map to place the truck.':'Truck placement cancelled.');});
-document.getElementById('btnShowDisposal').addEventListener('click',event=>{
-  disposalVisible=!disposalVisible;event.currentTarget.classList.toggle('active',disposalVisible);
-  if(disposalVisible){disposalLayer.clearLayers();disposalSites.forEach(site=>L.marker(site.coords,{icon:makeMapIcon('♻️')}).bindPopup(`<strong>${site.name}</strong><br>Lalitpur waste disposal area`).addTo(disposalLayer));disposalLayer.addTo(wasteMap);setMapStatus('Showing disposal and recycling areas in Lalitpur.');}
-  else{wasteMap.removeLayer(disposalLayer);setMapStatus('Disposal areas hidden.');}
-});
-mapTrashType.addEventListener('change',updatePickupRoute);
-document.getElementById('btnSimulate').addEventListener('click',async event=>{
-  if(simulationTimer){stopTruckSimulation();setMapStatus('Truck simulation stopped.');return;}
-  event.currentTarget.classList.add('active');
-  try{
-    const start=truckMarker.getLatLng(),pickup=garbageMarker.getLatLng();
-    let pickupRoute;
-    try{pickupRoute=(await getRoadRoute(start,pickup)).coords;}catch(error){pickupRoute=[[start.lat,start.lng],[pickup.lat,pickup.lng]];}
-    setMapStatus('Truck is travelling to the pickup point…');
-    animateTruck(pickupRoute,async()=>{
-      const site=nearestDisposal(garbageMarker.getLatLng()),pickupPoint=garbageMarker.getLatLng(),destination=L.latLng(...site.coords);
-      setMapStatus(`Waste collected. Heading to ${site.name}…`);
-      routeInfo.textContent=`Next stop: ${site.name}`;
-      try{const route=await getRoadRoute(pickupPoint,destination);if(routeLine)routeLine.setStyle({color:'#1565c0'});animateTruck(route.coords,()=>{if(routeLine)routeLine.setStyle({color:'#2e7d32'});setMapStatus(`Waste delivered to ${site.name}.`);routeInfo.textContent='Pickup and disposal trip complete.';});}
-      catch(error){const fallback=[[pickupPoint.lat,pickupPoint.lng],site.coords];if(routeLine)routeLine.setStyle({color:'#1565c0'});animateTruck(fallback,()=>{if(routeLine)routeLine.setStyle({color:'#2e7d32'});setMapStatus(`Waste delivered near ${site.name} (approximate route).`);routeInfo.textContent=`Destination: ${site.name}`;});}
+function revealWasteMap(shouldScroll=true){
+  if(isAdminLoggedIn)return;
+  mapSection.hidden=false;
+  if(!wasteMap){
+    wasteMap=L.map('wasteMap',{zoomControl:true}).setView([LALITPUR_CENTER[0]+.008,LALITPUR_CENTER[1]-.01],15);
+    const primaryTiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'});
+    const fallbackTiles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+    primaryTiles.on('tileerror',()=>{if(!wasteMap.hasLayer(fallbackTiles))fallbackTiles.addTo(wasteMap);});
+    primaryTiles.addTo(wasteMap);
+
+    disposalLayer=L.layerGroup();
+    disposalSites.forEach(site=>L.marker(site.coords,{icon:makeHubIcon(site.name.split(' ')[0])}).bindPopup(`<strong>${site.name}</strong>`).addTo(disposalLayer));
+    const savedReq=getSavedPickupRequest();
+    const initialPickup=savedReq?.coords||LALITPUR_CENTER;
+    pickupMarker=L.marker(initialPickup,{icon:makePickupIcon(),draggable:true}).bindPopup('Waste pickup point');
+    pickupMarker.on('dragend',()=>{
+      const pos=pickupMarker.getLatLng(),current=getSavedPickupRequest()||{};
+      const updated={...current,coords:[pos.lat,pos.lng],location:current.location||`${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`};
+      localStorage.setItem(PICKUP_REQUEST_KEY,JSON.stringify(updated));
+      renderDriverPickupSummary(updated);
+      syncRouteToPickup('Pickup marker updated.');
     });
-  }catch(error){stopTruckSimulation();setMapStatus('Unable to start truck simulation.');}
+    truckMarker=L.marker([LALITPUR_CENTER[0]+.008,LALITPUR_CENTER[1]-.01],{icon:makeTruckIcon(),draggable:false}).addTo(wasteMap).bindPopup('Collection Truck');
+    truckMarker.on('dragend',()=>{if(isDriverLoggedIn&&isOnDuty)syncRouteToPickup('Truck dragged to new manual location.');});
+    wasteMap.on('click',async event=>{
+      if(!isDriverLoggedIn)return;
+      if(!isOnDuty){driverStatusText.textContent='⚠️ Click "Go On Duty" first to move manually.';return;}
+      setTruckHeading(truckMarker.getLatLng(),event.latlng);
+      truckMarker.setLatLng(event.latlng);
+      await syncRouteToPickup('Truck moved manually to clicked location.');
+    });
+    applyAccountView();
+    syncRouteToPickup('🚛 Collection truck location and route are live.');
+  }
+  setTimeout(()=>wasteMap.invalidateSize(),100);
+  if(shouldScroll)mapSection.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function animateTruck(coords,onDone,driverColor,publicColor,prefix){
+  stopTruckSimulation();
+  if(!coords||coords.length<2){onDone();return;}
+  const activeColor=isDriverLoggedIn?driverColor:publicColor;
+  drawRouteLines(coords,activeColor);
+  if(isDriverLoggedIn)wasteMap.fitBounds(routeLine.getBounds(),{padding:[32,32]});
+
+  const segLengths=[];
+  for(let i=1;i<coords.length;i++)segLengths.push(distanceKm(L.latLng(...coords[i-1]),L.latLng(...coords[i])));
+  const speedKmPerMs=AVG_SPEED_KMH/3600000*260;
+  let segIdx=0,segProgress=0,lastTime=performance.now();
+
+  function step(now){
+    const dt=Math.min(60,now-lastTime);
+    lastTime=now;
+    let moveKm=dt*speedKmPerMs;
+    while(segIdx<segLengths.length && moveKm>0){
+      const len=segLengths[segIdx]||1e-5;
+      const remSeg=len*(1-segProgress);
+      if(moveKm>=remSeg){moveKm-=remSeg;segIdx++;segProgress=0;}
+      else{segProgress+=moveKm/len;moveKm=0;}
+    }
+    if(segIdx>=segLengths.length){
+      const endPt=L.latLng(...coords[coords.length-1]);
+      truckMarker.setLatLng(endPt);
+      drawRouteLines([coords[coords.length-1]],activeColor);
+      updateLiveTelemetry(0,prefix);
+      animFrameId=null;
+      onDone();
+      return;
+    }
+    const a=L.latLng(...coords[segIdx]);
+    const b=L.latLng(...coords[segIdx+1]);
+    const lat=a.lat+(b.lat-a.lat)*segProgress;
+    const lng=a.lng+(b.lng-a.lng)*segProgress;
+    const pos=L.latLng(lat,lng);
+    setTruckHeading(a,b);
+    truckMarker.setLatLng(pos);
+    if(!isDriverLoggedIn)wasteMap.panTo(pos,{animate:false});
+    const remCoords=[[lat,lng],...coords.slice(segIdx+1)];
+    drawRouteLines(remCoords,activeColor);
+    updateLiveTelemetry(polylineDistanceKm(remCoords),prefix);
+    animFrameId=requestAnimationFrame(step);
+  }
+  animFrameId=requestAnimationFrame(step);
+}
+
+pickupRequestForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const name=requesterName.value.trim(),location=requesterLocation.value.trim(),remarks=requesterRemarks.value.trim();
+  if(!name||!location)return;
+  revealWasteMap(true);
+  const saveAndRoute=async(coords,sourceLabel)=>{
+    pickupMarker.setLatLng(coords);wasteMap.setView(coords,15);
+    if(isDriverLoggedIn && !wasteMap.hasLayer(pickupMarker))pickupMarker.addTo(wasteMap);
+    const payload={name,location,remarks,category:lastWasteCategory,coords,source:sourceLabel,updatedAt:Date.now()};
+    localStorage.setItem(PICKUP_REQUEST_KEY,JSON.stringify(payload));
+    renderDriverPickupSummary(payload);
+    syncAdminRecoverySummary();
+    pickupFeedback.textContent=`✅ Saved pickup for ${name} (${sourceLabel}). Route updated.`;
+    await syncRouteToPickup(`Pickup set by ${name} at ${location}.`);
+  };
+  const fallbackCoords=async()=>{
+    const m=location.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if(m)return[Number(m[1]),Number(m[2])];
+    try{const f=await geocodeLocationText(location);if(f)return f;}catch(_){}
+    const c=pickupMarker.getLatLng();return[c.lat,c.lng];
+  };
+  if(!navigator.geolocation){await saveAndRoute(await fallbackCoords(),'Entered location');return;}
+  pickupFeedback.textContent='📍 Using GPS to pin your pickup on the map…';
+  navigator.geolocation.getCurrentPosition(
+    async pos=>saveAndRoute([pos.coords.latitude,pos.coords.longitude],'GPS'),
+    async()=>saveAndRoute(await fallbackCoords(),'Entered location (GPS unavailable)'),
+    {enableHighAccuracy:true,timeout:8000}
+  );
 });
+
+function openLoginModal(role){
+  pendingLoginRole=role;
+  document.getElementById('nav').classList.remove('open');
+  loginError.textContent='';
+  accountPasswordInput.value='';
+  rememberLoginCheckbox.checked=true;
+  if(role==='admin'){
+    loginModalTitle.textContent='🛡️ Switch to Admin Account';
+    loginModalHint.innerHTML='Demo credentials: Account <strong>ADM-101</strong> · Password <strong>admin123</strong>';
+    accountNumberInput.value=localStorage.getItem(SAVED_ADMIN_KEY)||'';
+  }else{
+    loginModalTitle.textContent='🚛 Switch to Driver Account';
+    loginModalHint.innerHTML='Demo credentials: Account <strong>DRV-101</strong> · Password <strong>1234</strong>';
+    accountNumberInput.value=localStorage.getItem(SAVED_DRIVER_KEY)||'';
+  }
+  accountLoginModal.classList.add('open');
+  accountLoginModal.setAttribute('aria-hidden','false');
+  accountNumberInput.focus();
+}
+
+btnSwitchAccount.addEventListener('click',()=>{
+  if(isDriverLoggedIn){isDriverLoggedIn=false;activeDriverAccount=null;localStorage.removeItem(DRIVER_SESSION_KEY);applyAccountView();return;}
+  openLoginModal('driver');
+});
+btnSwitchAdmin.addEventListener('click',()=>{
+  if(isAdminLoggedIn){isAdminLoggedIn=false;activeAdminAccount=null;localStorage.removeItem(ADMIN_SESSION_KEY);applyAccountView();return;}
+  openLoginModal('admin');
+});
+btnExitAdmin.addEventListener('click',()=>{
+  isAdminLoggedIn=false;activeAdminAccount=null;localStorage.removeItem(ADMIN_SESSION_KEY);applyAccountView();
+});
+btnCancelLogin.addEventListener('click',()=>{accountLoginModal.classList.remove('open');accountLoginModal.setAttribute('aria-hidden','true');});
+
+accountLoginForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  const account=accountNumberInput.value.trim().toUpperCase();
+  const password=accountPasswordInput.value;
+  if(pendingLoginRole==='admin'){
+    if(ADMIN_ACCOUNTS[account] && ADMIN_ACCOUNTS[account]===password){
+      isAdminLoggedIn=true;activeAdminAccount=account;isDriverLoggedIn=false;activeDriverAccount=null;
+      localStorage.removeItem(DRIVER_SESSION_KEY);
+      if(rememberLoginCheckbox.checked){localStorage.setItem(ADMIN_SESSION_KEY,account);localStorage.setItem(SAVED_ADMIN_KEY,account);}
+      else{localStorage.removeItem(ADMIN_SESSION_KEY);localStorage.removeItem(SAVED_ADMIN_KEY);}
+      accountLoginModal.classList.remove('open');accountLoginModal.setAttribute('aria-hidden','true');
+      applyAccountView();
+    }else{loginError.textContent='Invalid admin account number or password.';}
+    return;
+  }
+  if(DRIVER_ACCOUNTS[account] && DRIVER_ACCOUNTS[account]===password){
+    isDriverLoggedIn=true;activeDriverAccount=account;isAdminLoggedIn=false;activeAdminAccount=null;
+    localStorage.removeItem(ADMIN_SESSION_KEY);
+    if(rememberLoginCheckbox.checked){localStorage.setItem(DRIVER_SESSION_KEY,account);localStorage.setItem(SAVED_DRIVER_KEY,account);}
+    else{localStorage.removeItem(DRIVER_SESSION_KEY);localStorage.removeItem(SAVED_DRIVER_KEY);}
+    accountLoginModal.classList.remove('open');accountLoginModal.setAttribute('aria-hidden','true');
+    revealWasteMap(true);applyAccountView();syncRouteToPickup('Driver signed in. Pickup details & route loaded.');
+  }else{loginError.textContent='Invalid driver account number or password.';}
+});
+
+btnToggleDuty.addEventListener('click',()=>{
+  isOnDuty=!isOnDuty;
+  btnDriverToPickup.disabled=!isOnDuty;btnDriverConfirmLoad.disabled=!isOnDuty;btnDriverToDisposal.disabled=!isOnDuty;
+  if(isOnDuty){
+    dutyBadge.textContent='ON DUTY';dutyBadge.classList.remove('offline');
+    btnToggleDuty.textContent='⏹️ Go Off Duty';btnToggleDuty.classList.add('on');
+    driverStatusText.textContent='On duty! Confirm route or drag/click the map to move.';mapStatus.textContent='🚛 Driver is ON DUTY.';
+  }else{
+    stopTruckSimulation();dutyBadge.textContent='OFF DUTY';dutyBadge.classList.add('offline');
+    btnToggleDuty.textContent='▶️ Go On Duty';btnToggleDuty.classList.remove('on');
+    driverStatusText.textContent='Off duty. Controls locked.';mapStatus.textContent='🚛 Driver is OFF DUTY.';
+  }
+});
+btnDriverToPickup.addEventListener('click',async()=>{
+  if(!isOnDuty)return;
+  const start=truckMarker.getLatLng(),pickup=pickupMarker.getLatLng();
+  let pickupRoute;try{pickupRoute=(await getRoadRoute(start,pickup)).coords;}catch(e){pickupRoute=[[start.lat,start.lng],[pickup.lat,pickup.lng]];}
+  driverStatusText.textContent='Driving to pickup point…';mapStatus.textContent='🚛 Truck heading to pickup.';
+  animateTruck(pickupRoute,()=>{driverStatusText.textContent='Arrived at pickup! Click "Confirm Garbage Picked Up".';mapStatus.textContent='🚛 Truck arrived at pickup.';},'#4ade80','#16a34a','To pickup');
+});
+btnDriverConfirmLoad.addEventListener('click',()=>{
+  if(!isOnDuty)return;
+  driverStatusText.textContent='Garbage picked up! Click "Confirm & Drive to Disposal".';mapStatus.textContent='🗑️ Garbage collected.';
+});
+btnDriverToDisposal.addEventListener('click',async()=>{
+  if(!isOnDuty)return;
+  const site=nearestDisposal(truckMarker.getLatLng()),start=truckMarker.getLatLng(),destination=L.latLng(...site.coords);
+  let disposalRoute;try{disposalRoute=(await getRoadRoute(start,destination)).coords;}catch(e){disposalRoute=[[start.lat,start.lng],site.coords];}
+  driverStatusText.textContent=`Driving to ${site.name}…`;mapStatus.textContent=`♻️ Truck heading to ${site.name}.`;
+  animateTruck(disposalRoute,()=>{
+    const nextTrips=getDriverTrips(activeDriverAccount)+1;setDriverTrips(activeDriverAccount,nextTrips);
+    syncAdminRecoverySummary();
+    driverStatusText.textContent=`✅ Delivered to ${site.name}! Recovery ideas updated for Admin.`;
+    mapStatus.textContent=`✅ Waste delivered to ${site.name}.`;routeInfo.textContent='Trip complete.';
+  },'#38bdf8','#0284c7',`To ${site.name}`);
+});
+
+document.getElementById('btnDifferentWays3R').addEventListener('click',()=>{
+  const panel=document.getElementById('custom3RPanel');
+  panel.hidden=false;
+  const input=document.getElementById('customWasteInput');
+  input.focus();
+  const prompted=window.prompt('Enter the type of waste to classify (e.g. plastic bottle, banana peel, old battery):',input.value||'');
+  if(prompted && prompted.trim()){
+    input.value=prompted.trim();
+    renderCustom3RCard(prompted.trim(),classifyUserWasteInput(prompted.trim()));
+  }
+});
+document.getElementById('custom3RForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=document.getElementById('customWasteInput');
+  const raw=input.value.trim();
+  if(!raw)return;
+  renderCustom3RCard(raw,classifyUserWasteInput(raw));
+});
+
+// ========================
+// AI-PLAYED 2D CONVEYOR BOX SORTER
+// ========================
+const gameCanvas=document.getElementById('adminGameCanvas');
+const gameCtx=gameCanvas.getContext('2d');
+const LANE_DEFS=[
+  {label:'Organic Box',emoji:'🍃',lane:0,color:'#22c55e'},
+  {label:'Recycle Box',emoji:'♻️',lane:1,color:'#38bdf8'},
+  {label:'E-Waste Box',emoji:'🔋',lane:2,color:'#f59e0b'}
+];
+const CRATE_TYPES=[
+  {name:'Organic',emoji:'🍃',lane:0},
+  {name:'Plastic',emoji:'🥤',lane:1},
+  {name:'Paper',emoji:'📄',lane:1},
+  {name:'Metal',emoji:'🥫',lane:1},
+  {name:'Glass',emoji:'🍾',lane:1},
+  {name:'E-Waste',emoji:'🔋',lane:2}
+];
+let gameTimer=null,gamePaused=false,gameScore=0,gameCombo=0,gameMissed=0,crates=[];
+let beltOffset=0,boxCounts=[0,0,0],boxFlash=[0,0,0];
+
+function spawnCrate(){
+  const item=CRATE_TYPES[Math.floor(Math.random()*CRATE_TYPES.length)];
+  crates.push({...item,x:70,y:115,targetLane:null,speed:1.7+Math.min(2.0,gameScore*0.015)});
+}
+function updateGameHud(){
+  document.getElementById('gameScore').textContent=gameScore;
+  document.getElementById('gameCombo').textContent=gameCombo;
+  document.getElementById('gameMissed').textContent=gameMissed;
+}
+function drawGame(){
+  const w=gameCanvas.width,h=gameCanvas.height;
+  gameCtx.clearRect(0,0,w,h);
+  const laneYs=[46,115,184];
+
+  // Conveyor belt rails & animated rollers
+  LANE_DEFS.forEach((def,i)=>{
+    const y=laneYs[i];
+    gameCtx.fillStyle='#102234';
+    gameCtx.fillRect(140,y-22,w-305,44);
+    gameCtx.strokeStyle='#264766';
+    gameCtx.strokeRect(140,y-22,w-305,44);
+    gameCtx.strokeStyle='#1d3b57';
+    gameCtx.setLineDash([12,12]);
+    gameCtx.lineDashOffset=-beltOffset;
+    gameCtx.beginPath();
+    gameCtx.moveTo(148,y);
+    gameCtx.lineTo(w-170,y);
+    gameCtx.stroke();
+    gameCtx.setLineDash([]);
+
+    // Sorting box at end of conveyor
+    const bx=w-158,by=y-26;
+    gameCtx.fillStyle=boxFlash[i]>0?def.color:'#13293d';
+    gameCtx.fillRect(bx,by,144,52);
+    gameCtx.strokeStyle=def.color;
+    gameCtx.lineWidth=boxFlash[i]>0?3:1.8;
+    gameCtx.strokeRect(bx,by,144,52);
+    // Box flap lid
+    gameCtx.fillStyle=def.color;
+    gameCtx.fillRect(bx,by,144,10);
+    gameCtx.fillStyle=boxFlash[i]>0?'#0b1622':'#f8fafc';
+    gameCtx.font='bold 12px Inter,sans-serif';
+    gameCtx.fillText(`${def.emoji} ${def.label}`,bx+10,by+28);
+    gameCtx.font='11px Inter,sans-serif';
+    gameCtx.fillText(`Sorted: ${boxCounts[i]}`,bx+10,by+44);
+    if(boxFlash[i]>0)boxFlash[i]--;
+  });
+
+  // Feeder chute
+  gameCtx.fillStyle='#1e3a54';
+  gameCtx.fillRect(20,32,108,176);
+  gameCtx.fillStyle='#93d5ff';
+  gameCtx.font='bold 12px Inter,sans-serif';
+  gameCtx.fillText('DISPOSAL IN',34,124);
+
+  if(!gamePaused){
+    beltOffset=(beltOffset+2.2)%24;
+    if(Math.random()<0.022 && crates.length<4)spawnCrate();
+    for(let i=crates.length-1;i>=0;i--){
+      const c=crates[i];
+      c.x+=c.speed;
+      // AI automatically detects waste type and diverts into matching box
+      if(c.targetLane===null && c.x>=260){
+        c.targetLane=c.lane;
+      }
+      if(c.targetLane!==null){
+        const ty=laneYs[c.targetLane];
+        c.y+=(ty-c.y)*0.15;
+      }
+      if(c.x>=w-168){
+        const landedLane=c.targetLane??c.lane;
+        boxCounts[landedLane]++;
+        boxFlash[landedLane]=10;
+        if(landedLane===c.lane){gameCombo++;gameScore+=10+Math.min(20,gameCombo*2);}
+        else{gameCombo=0;gameMissed++;}
+        updateGameHud();
+        crates.splice(i,1);
+      }
+    }
+  }
+  crates.forEach(c=>{
+    gameCtx.fillStyle='#1e293b';
+    gameCtx.beginPath();
+    gameCtx.roundRect(c.x-22,c.y-17,84,34,8);
+    gameCtx.fill();
+    gameCtx.strokeStyle='#7ee787';
+    gameCtx.lineWidth=1.5;
+    gameCtx.stroke();
+    gameCtx.fillStyle='#f8fafc';
+    gameCtx.font='14px Inter,sans-serif';
+    gameCtx.fillText(`${c.emoji} ${c.name}`,c.x-15,c.y+5);
+  });
+}
+function startAdminGame(){
+  if(gameTimer)return;
+  if(!crates.length)spawnCrate();
+  gameTimer=setInterval(drawGame,30);
+}
+function stopAdminGame(){
+  if(gameTimer){clearInterval(gameTimer);gameTimer=null;}
+}
+document.getElementById('btnGamePause').addEventListener('click',e=>{
+  gamePaused=!gamePaused;
+  e.target.textContent=gamePaused?'▶️ Resume AI':'⏸️ Pause AI';
+  document.getElementById('aiPilotState').textContent=gamePaused?'AI PAUSED':'AI AUTO-SORTING';
+});
+document.getElementById('btnGameReset').addEventListener('click',()=>{
+  crates=[];gameScore=0;gameCombo=0;gameMissed=0;gamePaused=false;
+  boxCounts=[0,0,0];boxFlash=[0,0,0];
+  document.getElementById('btnGamePause').textContent='⏸️ Pause AI';
+  document.getElementById('aiPilotState').textContent='AI AUTO-SORTING';
+  updateGameHud();spawnCrate();
+});
+
+// Init saved state
+setPoints(getPoints());
+renderPurchaseHistory();
+
+const savedReq=getSavedPickupRequest();
+if(savedReq){
+  requesterName.value=savedReq.name||'';requesterLocation.value=savedReq.location||'';requesterRemarks.value=savedReq.remarks||'';
+  renderDriverPickupSummary(savedReq);
+}
+syncAdminRecoverySummary();
+
+const rememberedAdmin=localStorage.getItem(ADMIN_SESSION_KEY);
+const rememberedDriver=localStorage.getItem(DRIVER_SESSION_KEY);
+if(rememberedAdmin && ADMIN_ACCOUNTS[rememberedAdmin]){
+  isAdminLoggedIn=true;activeAdminAccount=rememberedAdmin;applyAccountView();
+}else if(rememberedDriver && DRIVER_ACCOUNTS[rememberedDriver]){
+  isDriverLoggedIn=true;activeDriverAccount=rememberedDriver;revealWasteMap(false);applyAccountView();
+}else{
+  applyAccountView();
+}
 
 loadModel();
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
