@@ -5,6 +5,7 @@ sangken rai(researcher)
 dikshant katuwal(inovater)
 chandra rup rokaya(ai trainer)
 ai used(gemini,chatgpt,copilot,one compiler)
+(the use of teachable machine is used for identification{url:https://teachablemachine.withgoogle.com/models/XNE9-XB9U/})
 
 # **♻️ EcoVision AI – Smart Waste Management System**
 
